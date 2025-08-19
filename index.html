@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEO LIFE  - Servidor de Rol</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #e0e0e0;
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+      background: url('imagenes/personajes/fondo2.png') no-repeat center center;
+      background-size: cover;
+      background-attachment: fixed;
+      min-height: 100vh;
+      width: 100vw;
+    }
+
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(10, 10, 10, 0.7);
+      z-index: 0;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.95), rgba(20, 20, 20, 0.9));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 2rem;
+      z-index: 100;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    }
+
+    header .logo-container {
+      display: flex;
+      flex-direction: column;
+    }
+
+    header .logo-container img {
+      height: 70px;
+      vertical-align: middle;
+      max-height: 70px;
+      object-fit: contain;
+    }
+
+    header .server-info {
+      font-size: 0.9rem;
+      color: #a0a0a0;
+      margin-top: 0.3rem;
+    }
+
+    nav a {
+      margin: 0 1.2rem;
+      color: #e0e0e0;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #ff0000;
+      transform: scale(1.05);
+    }
+
+    section {
+      padding: 5rem 2rem;
+      margin: 0 auto;
+      margin-top: 80px;
+      animation: fadeIn 1s ease-in;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 1.8rem;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing:1px;
+    }
+
+    .section-text {
+      font-size: 1.1rem;
+      color: #b0b0b0;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    #home {
+      position: relative;
+      z-index: 1;
+    }
+
+    #home::before {
+      display: none; /* Remove individual overlay since it's on body */
+    }
+
+    .streamer-banner, .business-banner {
+      padding: 4rem calc(2rem + 2vw);
+      margin: 0 auto 3rem;
+      position: relative;
+      overflow: hidden;
+      animation: slideUp 1s ease-out;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      background: none; /* Remove gradient to show full background image */
+    }
+
+    .streamer-banner::before, .business-banner::before {
+      display: none; /* Remove individual gradients to show full background image */
+    }
+
+    .content-box {
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 10px;
+      padding: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .streamer-content, .business-content {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 2rem;
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .streamer-character, .business-character {
+      width: 350px;
+      height: auto;
+      animation: fadeInImage 1s ease-in;
+      transition: transform 0.3s ease;
+      margin-right: auto;
+      align-self: center;
+    }
+
+    .streamer-character:hover, .business-character:hover {
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeInImage {
+      from { opacity: 0; transform: translateY(0); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .streamer-text, .business-text {
+      text-align: right;
+      max-width: 60%;
+    }
+
+    .streamer-title, .business-title {
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      line-height: 1.2;
+      margin-bottom: 2rem;
+      text-shadow: 0 0 10px rgba(255, 0, 0, 0.7);
+      animation: neonPulse 1.5s infinite alternate;
+    }
+
+    .streamer-button, .business-button {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.9rem 1.8rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: #000000;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+      cursor: pointer;
+      margin: 0 auto;
+      display: block;
+      text-align: center;
+    }
+
+    .streamer-button i, .business-button i {
+      margin-left: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .streamer-button:hover, .business-button:hover {
+      background: #333333;
+      transform: scale(1.05);
+    }
+
+    @keyframes neonPulse {
+      from { text-shadow: 0 0 5px rgba(255, 0, 0, 0.5), 0 0 10px rgba(255, 0, 0, 0.5); }
+      to { text-shadow: 0 0 15px rgba(255, 0, 0, 0.7), 0 0 20px rgba(255, 0, 0, 0.7); }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+      }
+
+      header {
+        justify-content: center;
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+      }
+
+      .section-text {
+        font-size: 1rem;
+      }
+
+      .streamer-banner, .business-banner {
+        padding: 2.5rem calc(1rem + 2vw);
+      }
+
+      .streamer-content, .business-content {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .content-box {
+        padding: 1rem;
+      }
+
+      .streamer-character, .business-character {
+        width: 250px;
+        margin-right: 0;
+        margin-bottom: 1rem;
+        align-self: center;
+      }
+
+      .streamer-text, .business-text {
+        max-width: 100%;
+        text-align: center;
+      }
+
+      .streamer-title, .business-title {
+        font-size: 2rem;
+      }
+
+      .streamer-button, .business-button {
+        padding: 0.7rem 1.5rem;
+        font-size: 1rem;
+        margin-top: 1rem;
+      }
+
+      header .logo-container img {
+        max-height: 50px;
+      }
+    }
+
+    footer {
+      background: linear-gradient(180deg, rgba(20, 20, 20, 0.9), rgba(0, 0, 0, 0.95));
+      text-align: center;
+      padding: 2.5rem;
+      color: #808080;
+      font-size: 0.9rem;
+      margin-top: 0;
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-container">
+      <img src="imagenes/personajes/discord-logo.gif" alt="Geo Life RP Logo">
+      <div class="server-info"></div>
+    </div>
+    <nav>
+      <a href="index.html">INICIO</a>
+      <a href="que.html">¿QUÉ ES GEO LIFE?</a>
+      <a href="normaprinci.html">NORMATIVAS</a>
+      <a href="tienda.html">TIENDA</a>
+    </nav>
+  </header>
+
+  <section id="home">
+    <h2 class="section-title">BIENVENIDO A GEO LIFE RP</h2>
+    <p class="section-text">
+    
+    </p>
+    <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 2rem;">
+      <a href="https://discord.com/invite/geolife" class="streamer-button">Únete al Servidor <i class="fas fa-arrow-right"></i></a>
+      <a href="https://discord.com/invite/geolife" class="streamer-button">Hacer la WL <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </section>
+
+  <section class="streamer-banner">
+    <div class="content-box">
+      <div class="streamer-content">
+        <img src="imagenes/personajes/stramer.png" class="streamer-character" alt="Streamer Boy">
+        <div class="streamer-text">
+          <h2 class="streamer-title"><center>¿QUIERES SER CREADOR DE CONTENIDO?  </center><h2></h2>
+          <a href="normativas-strea.html" class="streamer-button">MAS INFORMACION <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="business-banner">
+    <div class="content-box">
+      <div class="business-content">
+        <img src="imagenes/personajes/rico.png" class="business-character" alt="Business Character">
+        <div class="business-text">
+          <h2 class="business-title"><center>¿QUIERES TENER TU PROPIO NEGOCIO?  </center></h2>
+          <a href="https://docs.google.com/document/d/1_Qjtdr93xaxRkPx-w3sgExOVoXuIdojy4Z4SEdVkrNw/edit?tab=t.0" class="business-button">MAS INFORMACION <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    GEO LIFE RP no está afiliado ni respaldado por Rockstar North, Take-Two Interactive, FiveM u otros titulares de derechos. Todas las marcas comerciales utilizadas pertenecen a sus respectivos propietarios. GEO LIFE RP se reserva todos los derechos sobre las imágenes de propiedad legítima y otro contenido visual proporcionado en GEO LIFE RP. © 2025 - Todos los derechos reservados.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geo Life RP - Facciones Gubernamentales</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0d0d0d;
+      color: white;
+      text-align: center;
+    }
+
+    header {
+      padding: 3rem 1rem 2rem;
+      background: linear-gradient(45deg, #e50914, #111);
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin: 0;
+      letter-spacing: 2px;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      color: #ccc;
+      margin-top: 0.5rem;
+    }
+
+    .facciones-container {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 3rem 1rem;
+      flex-wrap: wrap;
+    }
+
+    .faccion-card {
+      background-color: #1a1a1a;
+      border-radius: 1rem;
+      padding: 2rem;
+      width: 250px;
+      transition: transform 0.3s;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+    }
+
+    .faccion-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .faccion-card img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      margin-bottom: 1rem;
+    }
+
+    .faccion-card h3 {
+      margin: 0.5rem 0;
+      font-size: 1.5rem;
+      color: #e50914;
+    }
+
+    .faccion-card p {
+      font-size: 1rem;
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Geo Life RP</h1>
+    <p>Bienvenido a las Facciones Gubernamentales</p>
+  </header>
+
+  <section class="facciones-container">
+    <div class="faccion-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/3048/3048122.png" alt="Policía">
+      <h3>Policía</h3>
+      <p>Encargados de mantener el orden público en la ciudad.</p>
+    </div>
+
+    <div class="faccion-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/2965/2965567.png" alt="EMS">
+      <h3>EMS</h3>
+      <p>Personal médico capacitado para emergencias y rescates.</p>
+    </div>
+
+    <div class="faccion-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/807/807292.png" alt="FIB">
+      <h3>FIB</h3>
+      <p>Investigaciones de alto nivel contra el crimen organizado.</p>
+    </div>
+  </section>
+
+</body>
+</html>

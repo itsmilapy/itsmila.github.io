@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BENEFICIOS DEL CARTEL - GEO LIFE RP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: url('imagenes/fondos/cartel.fondo.jpg') no-repeat center center fixed;
+      background-size: cover;
+      background-attachment: fixed;
+      color: #e0e0e0;
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    .shadow-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .benefits-list:hover ~ .shadow-overlay {
+      opacity: 1;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: linear-gradient(180deg, #1a1a1a, #0a0a0a);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 2rem;
+      z-index: 100;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+    }
+
+    header .logo-container {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    header .logo img {
+      height: 50px;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    header .logo img:hover {
+      transform: scale(1.1);
+      filter: brightness(1.2);
+    }
+
+    header .server-info {
+      font-size: 0.95rem;
+      color: #b0b0b0;
+      margin-top: 0.4rem;
+      font-style: italic;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+    }
+
+    nav a {
+      margin: 0 1.5rem;
+      color: #e0e0e0;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #ff3333;
+      transform: scale(1.1);
+    }
+
+    .external-link::after {
+      content: '\f35d';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      color: #ff3333;
+      margin-left: 0.4rem;
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+
+    section {
+      padding: 6rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      margin-top: 80px;
+      animation: fadeIn 1.2s ease-in;
+      background: rgba(0, 0, 0, 0.7);
+      border-radius: 15px;
+      position: relative;
+      z-index: 60;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-family: 'Russo One', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 2rem;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .section-text {
+      font-size: 1.2rem;
+      color: #b0b0b0;
+      text-align: center;
+      margin-bottom: 1rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .benefits-list {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 15px;
+      padding: 2.5rem;
+      text-align: left;
+      max-width: 700px;
+      margin: 2.5rem auto;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+      border: 2px solid #ff3333;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      z-index: 70;
+    }
+
+    .benefits-list:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(255, 51, 51, 0.3);
+    }
+
+    .benefits-list ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .benefits-list li {
+      font-size: 1.1rem;
+      color: #d0d0d0;
+      margin-bottom: 1rem;
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .benefits-list li::before {
+      content: '\f714';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      color: #ff3333;
+      position: absolute;
+      left: 0;
+      font-size: 1rem;
+      top: 0.3rem;
+    }
+
+    .price {
+      font-family: 'Russo One', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: #ff3333;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      display: block;
+      text-align: center;
+      margin: 1.5rem auto 0;
+      max-width: 200px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+    }
+
+    .discord-button {
+      display: inline-block;
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: linear-gradient(45deg, #ff3333, #cc0000);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+      margin-top: 2rem;
+      display: block;
+      text-align: center;
+      max-width: 250px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .discord-button:hover {
+      background: linear-gradient(45deg, #cc0000, #ff3333);
+      transform: scale(1.1);
+      box-shadow: 0 6px 15px rgba(255, 51, 51, 0.5);
+    }
+
+    footer {
+      background: linear-gradient(180deg, #222222, #0a0a0a);
+      text-align: center;
+      padding: 3rem;
+      color: #808080;
+      font-size: 1rem;
+      margin-top: 3rem;
+      border-top: 2px solid #ff3333;
+      position: relative;
+      z-index: 60;
+    }
+
+    .exclusive-features {
+      background: rgba(255, 51, 51, 0.1);
+      border: 2px solid #ff3333;
+      border-radius: 10px;
+      padding: 2rem;
+      margin: 2rem auto;
+      max-width: 800px;
+      text-align: center;
+    }
+
+    .exclusive-features h3 {
+      font-family: 'Russo One', sans-serif;
+      font-size: 1.8rem;
+      color: #ffffff;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+    }
+
+    .exclusive-features ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .exclusive-features li {
+      font-size: 1.1rem;
+      color: #d0d0d0;
+      margin-bottom: 1rem;
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .exclusive-features li::before {
+      content: '\f06d';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      color: #ff3333;
+      position: absolute;
+      left: 0;
+      font-size: 1rem;
+      top: 0.3rem;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+      }
+
+      header {
+        justify-content: center;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .benefits-list {
+        padding: 1.5rem;
+        background: rgba(0, 0, 0, 0.4);
+      }
+
+      .price {
+        font-size: 1.3rem;
+      }
+
+      section {
+        background: rgba(0, 0, 0, 0.8);
+      }
+
+      .shadow-overlay {
+        background: rgba(0, 0, 0, 0.6);
+      }
+
+      .exclusive-features {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-container">
+      <a href="index.html" class="logo"><img src="imagenes/personajes/discord-logo.gif" alt="GEO LIFE RP Logo"></a>
+    </div>
+    <nav>
+      <a href="index.html" class="external-link" target="_blank">INICIO</a>
+      <a href="que.html">¿QUÉ ES GEO LIFE RP?</a>
+      <a href="descargas.html" class="external-link" target="_blank">DESCARGAS</a>
+      <a href="normativas.html">NORMATIVAS</a>
+      <a href="tienda.html">TIENDA</a>
+    </nav>
+  </header>
+
+  <section id="cartel-benefits">
+    <h2 class="section-title">PAQUETES DE CARTELES - GEOLIFE 2.0 💉</h2>
+    <p class="section-text">
+      ¿Listo para construir un imperio narco imparable? Elige tu paquete y domina el bajo mundo de Los Santos con poder, riqueza y estilo. 🔥
+    </p>
+
+    <div class="exclusive-features">
+      <h3>Características Exclusivas de los Carteles</h3>
+      <ul>
+        <li>🎩 Rango VIP en Discord con distintivo de "Narco" para todos los miembros.</li>
+        <li>💉 Acceso a rutas de contrabando internacionales (marítimas y aéreas).</li>
+        <li>🔫 Armas exclusivas con personalización (grabados narco).</li>
+        <li>👕 Ropa y tatuajes temáticos de cartel para todos los miembros.</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title">CARTEL BASE 🦂</h2>
+    <p class="section-text">
+      El punto de partida para tu imperio narco. Perfecto para nuevos capos. 🚛
+    </p>
+    <div class="benefits-list">
+      <ul>
+        <li>🏠 Escondite mapeado: Bodega secreta en Los Santos.</li>
+        <li>⚗️ Laboratorio de drogas básico (cocaína o metanfetamina).</li>
+        <li>🚚 5 Vehículos de transporte vanilla (camionetas blindadas).</li>
+        <li>🚗 1 Vehículo ADD-ON de contrabando exclusivo para el JEFE.</li>
+        <li>🚤 Lancha rápida para operaciones marítimas.</li>
+        <li>👕 Ropa temática de cartel (5 conjuntos).</li>
+        <li>🔫 2 Armas personalizadas (pistolas grabadas).</li>
+        <li>💰 Fondo de cartel: 2.000.000 dólares.</li>
+        <li>🗺️ Acceso a una ruta de contrabando básica (terrestre).</li>
+      </ul>
+      <p class="price">300 USD 💸</p>
+    </div>
+
+    <h2 class="section-title">CARTEL JEFES 💎</h2>
+    <p class="section-text">
+      Para carteles ambiciosos listos para expandir su dominio. 💣
+    </p>
+    <div class="benefits-list">
+      <ul>
+        <li>🏠 Escondite mapeado: Bodega secreta personalizada con seguridad reforzada.</li>
+        <li>⚗️ Laboratorio de drogas avanzado (producción de múltiples sustancias).</li>
+        <li>🚚 10 Vehículos de transporte vanilla (camionetas y SUVs blindados).</li>
+        <li>🚗 3 Vehículos ADD-ON de contrabando con logo personalizado.</li>
+        <li>🚘 3 Coches rápidos exclusivos para el JEFE (deportivos).</li>
+        <li>🚤 Lancha rápida + helicóptero de transporte.</li>
+        <li>🏪 Tienda de fachada GRATIS por 3 meses (licorería, taller o casino).</li>
+        <li>💰 Fondo de cartel: 6.000.000 dólares.</li>
+        <li>⚖️ Mesa de producción de drogas CUSTOM.</li>
+        <li>🗺️ Acceso a rutas de contrabando avanzadas (terrestres y marítimas).</li>
+        <li>👕 10 Conjuntos de ropa temática + tatuajes exclusivos.</li>
+        <li>🔫 3 Armas personalizadas (pistolas y rifles grabados).</li>
+        <li>🕳️ Acceso a túneles subterráneos para contrabando.</li>
+      </ul>
+      <p class="price">500 USD 💸</p>
+    </div>
+
+    <h2 class="section-title">CARTEL SUPREMO 👑</h2>
+    <p class="section-text">
+      El paquete definitivo para reyes del narcotráfico. Dominación absoluta. 🌟
+    </p>
+    <div class="benefits-list">
+      <ul>
+        <li>🏠 Escondite mapeado: Finca privada de lujo o isla secreta.</li>
+        <li>⚗️ Laboratorio de drogas de máxima capacidad (producción ilimitada).</li>
+        <li>🚚 Vehículos de transporte vanilla para TODOS los miembros.</li>
+        <li>🚗 6 Vehículos ADD-ON de contrabando con logo de cartel.</li>
+        <li>🚘 5 Coches de lujo para jefe y subjefes (superdeportivos y SUVs).</li>
+        <li>💵 Tienda de fachada permanente para lavado de dinero (casino de lujo).</li>
+        <li>✈️ Avión de carga + helicóptero + lancha rápida de escape.</li>
+        <li>🏪 2 Tiendas de fachada GRATIS permanentes (licorería + taller).</li>
+        <li>🏰 Almacén fortificado exclusivo con seguridad avanzada.</li>
+        <li>💰 Fondo de cartel: 25.000.000 dólares.</li>
+        <li>⚖️ Mesa de producción de drogas CUSTOM + Mesa de armas CUSTOM.</li>
+        <li>🗺️ Red de contrabando internacional (terrestre, marítima y aérea).</li>
+        <li>👕 Ropa temática ilimitada + tatuajes exclusivos de cartel.</li>
+        <li>🔫 5 Armas exclusivas (incluye armas doradas grabadas).</li>
+        <li>🛫 Pista de aterrizaje privada para operaciones aéreas.</li>
+        <li>🎖️ Distintivo de "Rey Narco" en Discord y en el juego.</li>
+      </ul>
+      <p class="price">700 USD 💸</p>
+    </div>
+
+    <p class="section-text">
+      Forja tu legado como el rey del narcotráfico en GEOLIFE. Conviértete en una leyenda imparable. 🏆
+    </p>
+    <p class="section-text">
+      Para adquirir tu paquete, abre un ticket y contacta a la administración. 📩
+    </p>
+    <a href="https://discord.com/invite/geolife" class="discord-button external-link">ÚNETE AL DISCORD 🎮</a>
+  </section>
+
+  <footer>
+    GEO LIFE RP © 2025 - Todos los derechos reservados 🖤
+  </footer>
+
+  <div class="shadow-overlay"></div>
+</body>
+</html>

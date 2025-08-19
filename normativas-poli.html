@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>GeoLife</title>
+        <link rel="stylesheet" href="style-normativas.css">
+  </head>
+  <body>
+    <div class="sidebar-left collapsible">
+      <img src="discord-logo.gif" class="sidebar-logo" onclick="toggleSidebar()" alt="Geo Logo">
+      <div class="sidebar-content">
+        <ul class="main-nav">
+            <li><a href="index.html">INICIO</a></li>
+            <li><a href="que.html">¿QUÉ ES GEO LIFE RP?</a></li>
+            <li><a href="descargas.html">DESCARGAS</a></li>
+            <li><a href="tienda.html">TIENDA</a></li>
+            <li><a href="javascript:void(0);" onclick="toggleNormativas()" id="normativas-toggle"> 📖 NORMATIVAS <span id="normativas-icon">▸</span></a>
+            <ul class="norma-links submenu" id="submenu-normativas">
+                <li><a href="normativas-general.html">📘 Normativa General</a></li>
+                <li><a href="normativas-strea.html">🎥Streamers</a></li>
+                <li><a href="normativas-delic.html">🎭Delictiva</a></li>
+                <li><a href="normativas-ems.html">🚑 EMS</a></li>
+                <li><a href="normativas-poli.html">👮 Policía</a></li>
+                <li><a href="normativas-fib.html">🔍 FIB</a></li>
+            </ul></li></ul></div>
+    </div>
+    <div class="progress-menu">
+        <h3>👮 LSPD</h3>
+        <!--General y de Mando -->
+        <div class="accordion-group active">
+        <button class="accordion-toggle">Normativa General</button>
+            <ul class="accordion-content">
+                <li data-section="art1">Reglas Generales</li>
+                <li data-section="art2">Armamento</li>
+                <li data-section="art3">Ingreso al Servicio</li>
+                <li data-section="art4">Referncias</li>
+                <li data-section="art5">Alertas Policiales</li>
+                <li data-section="art6">Rangos</li>
+                <li data-section="art7">Codigos</li>
+                <li data-section="art8">Patrullaje</li>
+                <li data-section="art9">Reglamento Robos</li>
+                <li data-section="art10">Venta de Droga</li>
+                <li data-section="art11">Cacheos</li>
+                <li data-section="art12">Avisos durante los Robos</li>
+                <li data-section="art13">Negociaciones</li>
+                <li data-section="art14">Tiroteo entre bandas</li>
+                <li data-section="art15">Persecuciones durante Robos</li>
+                <li data-section="art16">Corte de Negociaciones</li>
+                <li data-section="art17">Uso de Saltos o Callejones</li>
+                <li data-section="art18">Disparos durante la Persecución</li>
+                <li data-section="art19">Indicación del Motivo de la Detención</li>
+                <li data-section="art20">Camaras de Seguridad</li>
+                <li data-section="art21">Reporte a un Policía</li>
+                <li data-section="art22">Armamento y Objetos Confiscado</li>
+                <li data-section="art23">Multas</li>
+            </ul>
+        </div>
+        <!-- ISLAS -->
+        <div class="accordion-group">
+        <button class="accordion-toggle">Ingreso a Zonas Rojas</button>
+            <ul class="accordion-content">
+                <li data-section="art24">Ingreso a las Islas [Cayo Perico & RoxWood]</li>
+                <li data-section="art25">Ingreso a las Favelas</li>
+            </ul>
+        </div>
+        <!-- Puedes continuar agregando más .accordion-group aquí -->
+    </div>
+<!-- CONTENIDO -->
+<div class="content">
+    <div class="version-container">
+        <div class="version-badge">
+            📄 Versión v3 – Actualizado el <strong>03 Agosto 2025</strong>
+        </div> </div>
+<h1>👮Normativa Interna LSPD</h1>
+<p>La normativa queda única y exclusivamente bajo la interpretación de la administración de GeoLife. Estos velarán siempre por el <strong>fair-play</strong>, el buen actuar y el óptimo desarrollo del rol. </p>
+<div class="card danger">La ignorancia de las normativas no exime de su cumplimiento.</div>
+    <!-- Basicas Poli -->
+    <div class="content-section" data-section="art1">  
+    <h2>Reglas Generales</h2>
+        <ul class="numerada">
+            <li><span class="pg-rojo">La corrupción y la actividad ilegal queda totalmente prohibida y no se tolerará bajo ningún concepto.</span></li>
+            <li>Las faltas de respeto entre compañeros y superiores están prohibidas y serán sancionadas disciplinariamente.</li>
+            <li>Toda orden de un mando o superior debe ser acatada y cumplida obligatoriamente. Su incumplimiento resultará en sanción disciplinaria.</li>
+            <li>Saludar es un signo de respeto y deberán de saludar con (/e salute) siempre a rangos superiores.</li>
+            <li>Respetar a todos los individuos sin discriminar su género, creencia o etnia. No se tolerará la ofensa hacia cualquier colectivo.</li>
+            <li>Un policía tiene derecho a pedirle el DNI a cualquier civil en la situación que sea.</li>
+            <li>Está totalmente prohibido poseer material policial fuera de servicio a menos que tenga autorización explícita de un superior.</li>
+            <li>La policía sólo hará uso del arma letal si son amenazados con otra arma letal o con cualquier herramienta u objeto que ponga en peligro una vida. También podrán sacar su arma letal si sienten que su vida o la de sus compañeros peligran.</li>
+            <li>La policía tiene la obligación de leer los derechos al detenido antes de entrar en comisaría, a no ser que la situación obligue a trasladar de urgencia al detenido, en cuyo caso se le podrán leer en comisaría y siempre antes de emprender alguna acción legal contra el sujeto. Si empiezan a procesar al detenido (identificar, cachear...) sin haberlos leído, la policía tendrá que liberar al detenido y retirar los cargos.</li>
+            <li>Los policías que hayan sido abatidos durante un procedimiento, no podrán reincorporarse al procedimiento en curso.</li>
+            <li>Una vez iniciado un atraco, secuestro o robo, la policía NO podrá solicitar refuerzos.</li>
+            <li>La policía tiene el derecho de anunciar la cancelación de un robo, atraco o secuestro en el caso de que sea estrictamente necesario. Los atracadores o secuestradores deberán cancelar el rol iniciado.</li>
+            <li>La policía en todo momento debe respetar las negociaciones y peticiones.</li>
+            <li>La policía podrá emprender acciones legales contra una persona si esta es denunciada por cualquier ciudadano y si se llega a la conclusión o si tienen indicios de que el denunciado ha cometido un crimen.</li>
+            <li>Pasados entre 15 y 20 minutos de negociación la policía tiene derecho a romper negociaciones en el caso de que los atracadores no cooperen o no valoren la vida de los rehenes.</li>
+            <li>Se prohíbe rematar los cuerpos abatidos de procedimiento resultante de algún tiroteo.</li>  
+        </ul>
+        <div class="card danger"> 
+        <p><span  style="color:#a36d09"><strong>Advertencia:</strong> Evite cualquier forma de corrupción, faltas de respeto o incumplimiento de órdenes. Estas acciones están estrictamente prohibidas y resultarán en sanciones disciplinarias severas que pueden incluir la expulsión del cuerpo policial.</span></p>
+        <p><span style="color: #208441;"><strong>Consejo:</strong> Fomente un ambiente de respeto utilizando el saludo (/e salute) con superiores y tratando a todos los individuos con <strong>Fairplay</strong>, sin discriminar por género, creencia o etnia.</span></p>
+        </div>
+    <!-- IMPORTANTE -->
+    <h2>IMPORTANTE</h2>
+        <ul>
+            <li>La policía debe actuar con proporcionalidad y moderación en el uso de la fuerza.</li>
+            <li>Se prohíbe cualquier forma de discriminación durante el ejercicio de sus funciones.</li>
+            <li>Los policías deben mantener la confidencialidad de la información clasificada a la que tenga acceso en el ejercicio de sus funciones. <i>(La divulgación de antecedentes penales a civiles solo se realizará previa solicitud expresa del individuo en cuestión. En ausencia de dicha solicitud, no se revelarán los antecedentes penales de un individuo a otros. Del mismo modo, cualquier otro documento clasificado o información investigativa no será revelado para mantener la confidencialidad de las investigaciones)</i></li>
+            <li>Se exige integridad y honestidad en todas las transacciones financieras y actividades económicas de los policías.</li>
+            <li>Se debe garantizar la seguridad y el bienestar de los ciudadanos durante cualquier intervención policial.</li>
+        </ul>
+        <div class="card danger"> 
+        <p><span  style="color:#a36d09"><strong>Advertencia:</strong> Evite cualquier forma de discriminación o divulgación de información clasificada. Estas acciones violan las normativas y pueden derivar en sanciones graves.</span></p>
+        <p><span style="color: #208441;"><strong>Consejo:</strong> Priorice la proporcionalidad y moderación en el uso de la fuerza para garantizar un rol seguro y respetuoso, manteniendo siempre el <strong>Fairplay</strong>.</p>
+        </div>
+    </div>
+    <!-- ARMAMENTO -->
+    <div class="content-section" data-section="art2">  
+    <h2>Armamento LSPD - Sheriff</h2>
+        <ul>
+            <li>Porra policial</li>
+            <li>Taser</li>
+            <li>Linterna</li>
+            <li>Pistola de combate</li>
+            <li>Tablet de trabajo</li>
+            <li>(100+ Balas)</li>
+        </ul>
+        <p>Se debe respetar y utilizar los tipos de herramientas reglamentarias indicadas. No se permitirá alguna modificación extra de las herramientas ya indicadas.</p>
+        <p>Se prohíbe estrictamente el uso personal del armamento policial fuera del servicio, así como su posesión en residencias particulares, bajo pena de sanciones disciplinarias graves y la posible revocación del cargo policial.</p>
+        <div class="card danger"> 
+            <p><span  style="color:#a36d09"><strong>Advertencia:</strong> El uso o posesión personal del armamento policial fuera de servicio está <strong>estrictamente prohibido</strong> y puede resultar en la revocación del cargo.</span></p>
+        </div>           
+    </div>        
+    <!-- INGRESO SERVICIO -->
+    <div class="content-section" data-section="art3">  
+    <h2>Procedimiento de Ingreso de Servicio</h2>
+        <p>Al ingresar en servicio lo primero que se debe hacer es dirigirse a la zona de armería y sacar las herramientas policiales que ya se han indicado correspondientemente.</p>
+        <p>Luego se notifica a mando mediante la radio interna su ingreso de servicio correspondiente. Ejemplo: <span style="color: blue;"><code>/job Po-II Arturo Lopez para central presento mi 10-08</code></span> <i>(Uno no puede autoasignarse a un adam o operativo, a no ser de que la situación lo requiera).</i> </p>
+        <p>Una vez que ya sea asignado por central se presenta por la radio interna su inicio de patrullaje. Ejemplo: <span style="color: blue;"><code>/job Adam 10 realiza su Cod.2 por zona 2. </code></span></p>
+        <p>A la hora de haber una alerta de nivel bajo como: venta de droga, robo de vehículo, robo pequeño o conflictos públicos con los civiles, no es necesario informar de forma directa a mando, se puede informar mediante radio interna que el adam en específico acude a ese llamado (en caso de que dos adam quieran acudir a la misma alerta, mando tomará la tarea de asignar a uno de los dos adam para que solo ellos acudan).</p>
+        <div class="card danger">
+        <p><span style="color: #208441;"><strong>Consejo:</strong> Utilice una comunicación clara y precisa por radio al notificar su ingreso de servicio o patrullaje, siguiendo el protocolo para mantener un rol organizado y profesional. </span></p>
+        </div>
+    <!-- REFERENCIA -->
+    <div class="content-section" data-section="art4">  
+        <h2>REFERENCIA</h2>
+        <p>🔵<span style="color: blue;"><strong>Referencia Azul</strong></span>: La LSPD utilizará la referencia de color azul como un distintivo en el GPS.</p>
+        <p>🟢<span style="color: green;"><strong>Referencia Verde</strong></span>: a BCSO utilizará la referencia de color verde como un distintivo en el GPS.</p>
+        <p>🔴<span style="color: red;"><strong>Referencia Roja</strong></span>: Esta referencia indica en el GPS cuando hay un QRR en curso, esto es tanto para la unidad LSPD y la BCSO.</p>
+        <p>🛩️<strong> Pegasus / Águila:</strong> Al estar asignado en una aeronave, tanto como en un patrullaje o un operativo se deberá indicar la referencia distintiva de dicha unidad con el color correspondiente de cada jurisdicción.</p>
+        <p>🚴<strong>Unidad Mary:</strong> Al estar asignado en la unidad mary se deberá colocar la referencia correspondiente con el color asignado a su jurisdicción.</p>    
+        <p><strong>TAC:</strong> Al estar asignado en un TAC por un procedimiento en curso, el encargado del TAC asignará una referencia de color distintivo del TAC a diferencia de las demás unidades para diferenciar los procedimientos en curso.</p>      
+    </div>
+    <!-- ALERTAS POLICIALES -->
+    <div class="content-section" data-section="art5">  
+        <h2>ALERTAS POLICIALES</h2>
+        <p>Las alertas policiales sirven para informar a la población sobre situaciones de emergencia, peligro, o actividades delictivas en una determinada área. Estas alertas pueden ayudar a las personas a mantenerse seguras y estar informadas sobre lo que está sucediendo en su entorno inmediato.</p>
+        <h3>🟢<span style="color: green;"><strong>Alerta Verde</strong></span></h3>
+        <p> Es el estado de alerta común, un estado de alerta fuera de peligro, los civiles continúan sus labores sin inconvenientes, resguardados por sus derechos humanos y la policía trabaja de manera segura con sus tareas cotidianas.</p>
+        <p><i>Los oficiales utilizan sus armas reglamentarias correspondientes y cumplen sus tareas con normalidad.</i></p>
+        <h3>🟡<span style="color: yellow;"><strong>Alerta Amarilla</strong></span></h3>
+        <p>Esta alerta se utiliza cuando <strong>los niveles de llamados o ataques a la policía se intensifican</strong>, y <strong>los niveles de amenazas son masivos</strong>, tales como: *varios secuestros*, *varios atentados con armas de fuego*, <strong>niveles incontrolables de alertas</strong> para acudir. Esta alerta se utiliza para <strong>tener un mejor control de la situación</strong> en la zona específica de la ciudad donde se encuentra la alerta o en todo el Estado. <strong>Solo oficiales con rangos superiores</strong> están cualificados para cambiar el estado de alerta verde a amarilla, tales como <strong>Tenientes para arriba</strong> (*Sargento en caso extremo*).</p>
+        <p><span style="color: yellow;"><strong>¿Qué está permitido en una alerta amarilla?</strong></span></p>
+        <ul>
+            <li><strong>Portar armas</strong> de <em>Clase A, B y C</em>.</li>
+            <li><strong>Cachear o retener</strong> sin ningún tipo de restricción.</li>
+            <li><strong>Identificar</strong> a cualquier ciudadano sin restricción.</li>
+            <li><strong>Realizar controles vehiculares</strong>.</li>
+            <li><strong>Controlar negocios y lugares públicos</strong> para mantener el orden.</li>
+            <li><strong>Utilizar cualquier vehículo policial</strong>.</li>
+        </ul>
+        <h3>🔴<span style="color: red;"><strong>Alerta Roja</strong></span></h3>
+        <p><strong>Esta alerta</strong> se utiliza cuando <strong>los niveles de llamados o ataques a la policía ya son insostenibles</strong>, tales como: <em>varios secuestros</em>, <em>secuestro a un oficial</em>, <em>varios atentados con armas de fuego</em>, <strong>niveles incontrolables de alertas para acudir</strong>. <strong>Esta alerta</strong> se utiliza para <strong>tener un mejor control de la situación</strong> en la zona específica de la ciudad donde se encuentra la alerta o <strong>todo el Estado</strong>, realizando así <em>toques de queda</em>, <em>revisión de establecimientos</em>, <em>control del tráfico</em>. <strong>Solo oficiales con rangos superiores</strong> están cualificados para cambiar el estado de alerta verde a roja, tales como <strong>Tenientes para arriba</strong>.</p>
+        <p><span style="color: red;"><strong>¿Qué está permitido en una alerta roja?</strong></span></p>
+        <ul>
+            <li><strong>Portar armas</strong> de <em>Clase A, B, C y D</em>.</li>
+            <li><strong>Cachear/Detener</strong> sin ningún tipo de restricción.</li>
+            <li><strong>Identificar</strong> a cualquier ciudadano sin restricción.</li>
+            <li><strong>Realizar controles vehiculares</strong>.</li>
+            <li><strong>Cerrar negocios y lugares públicos</strong> con la finalidad de mantener el orden de estos lugares.</li>
+            <li><strong>Utilizar cualquier vehículo policial</strong>.</li>
+            <li><strong>Establecer un toque de queda</strong>!</li>
+        </ul>
+    </div>
+    <!-- RANGOS -->
+    <div class="content-section" data-section="art6">  
+    <h2>RANGOS LSPD - SHERIFF</h2>
+        <p style="color: #FF8A65;"><strong>Cadete</strong></p>  
+            <p><strong>Individuo en formación y prueba</strong> dentro del <strong>Departamento Policial</strong>. Los cadetes reciben <em>entrenamiento básico en leyes, procedimientos policiales y técnicas de aplicación</em> en las leyes y siempre están acompañados por un <strong>oficial superior</strong>. Los cadetes <em>no están sujetos a un contrato fijo (periodo de prueba)</em>.</p>
+        <p style="color: #FF8A65;"><strong>Oficial 1</strong></p>
+            <p>Rango inicial para los oficiales una vez pasado el periodo de <em>prueba</em>. Estos oficiales se consideran más autónomos, participan en patrullas y tareas de rutina bajo supervisión. </p>
+        <p style="color: #FF8A65;"><strong>Oficial 2</strong></p>
+            <p>Oficial segundo, es un oficial con experiencia moderada que puede asumir responsabilidades adicionales y liderar patrullas. </p>
+        <p style="color: #FF8A65;"><strong>Oficial 3</strong></p>
+            <p>Oficial tercero, es un oficial con experiencia avanzada. Puede ser asignado a unidades especializadas o liderar equipos en operaciones complejas.</p>
+        <p style="color: #FF8A65"><strong>Sargento</strong></p>  
+            <p><strong>Sargento de mayor rango</strong> con responsabilidades de supervisión extendidas. Puede estar a cargo de unidades especializadas o divisiones.</p>
+        <p style="color: #FF8A65"><strong>Sargento 2</strong></p>  
+            <p><strong>Sargento segundo</strong> es de mayor rango con responsabilidades de supervisión extendidas. Los sargentos tienen la obligación de liderar departamentos específicos.</p>
+        <p style="color: #FF8A65"><strong>Teniente</strong></p>  
+            <p><strong>Oficial de rango superior</strong> responsable de supervisar unidades operativas o divisiones dentro del departamento. Trabaja en estrecha colaboración con los capitanes y comandantes para implementar políticas y procedimientos.</p>
+        <p style="color: #FF8A65"><strong>Detective FIB</strong></p> 
+            <p>Oficial especializado en la investigación de delitos graves</strong>. Los detectives manejan casos complejos, recopilan pruebas, entrevistan testigos y arrestan a sospechosos. Este rango es considerado del mismo valor que un teniente, siendo específico para investigaciones sin permiso de alguna autoridad superior</p>
+        <p style="color: #FF8A65"><strong>Capitán</strong></p> 
+            <p>Oficial de alto rango que supervisa divisiones específicas dentro del departamento. Desarrolla estrategias operativas y políticas para mejorar la eficiencia y la seguridad.</p>
+        <p style="color: #FF8A65"><strong>Comandante</strong></p> 
+            <p>Oficial de alto rango responsable de múltiples divisiones o unidades dentro del departamento. Desarrolla y supervisa las políticas y procedimientos operativos del departamento.</p>
+        <p style="color: #FF8A65"><strong>Comisario o SubComisario / Sheriff</strong></p> 
+            <p>Líder máximo del departamento de la LSPD / BCSO. Es responsable de establecer la visión estratégica del departamento, supervisar todas las operaciones policiales y representar al departamento ante otras agencias gubernamentales y el público.</p>
+        <p style="color: #FF8A65"><strong>Director General/Sub-director General:</strong></p>  
+            <p>Encargado general del departamento de la policía del Estado de San Andreas, encargado de ambas jurisdicciones y representante legal del departamento policial. Trabaja directamente con el comisario y el sheriff para tratar asuntos de administración y coordinación dentro del departamento para mantener un orden en ambas jurisdicciones.</p>
+    </div>
+        <!-- CODIGOS -->
+    <div class="content-section" data-section="art7">  
+        <h2>CODIGOS</h2>
+        <p>El uso de los siguientes códigos es <span class="pg-rojo">obligatorio</span> durante el servicio, especialmente al utilizar el canal de comunicación interna mediante el comando <strong>/job</strong>.</p>
+        <p>Estos códigos permiten una comunicación rápida, eficiente y estandarizada entre los miembros del cuerpo de <strong>LSPD</strong>.</p>
+        <!-- tabla codigos-->
+        <table class="code-police">
+            <colgroup>
+                <col style="width: 10%;"> <!-- Col 1: Narrow (codes) -->
+                <col style="width: 23.33%;"> <!-- Col 2: Wide (descriptions) -->
+                <col style="width: 10%;"> <!-- Col 3: Narrow -->
+                <col style="width: 23.33%;"> <!-- Col 4: Wide -->
+                <col style="width: 10%;"> <!-- Col 5: Narrow -->
+                <col style="width: 23.33%;"> <!-- Col 6: Wide -->
+            </colgroup>
+            <thead>
+                <tr>
+                    <th colspan="2">CÓDIGO 10</th>
+                    <th colspan="2">CÓDIGO ESPECIAL</th>
+                    <th colspan="2">CÓDIGO PENAL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                <td><code>10-00</code></td>
+                <td>Precaución</td>
+                <td><code>Cod. 1</code></td>
+                <td>Último llamado</td>
+                <td><code>187</code></td>
+                <td>Homicidio</td>
+                </tr>
+                <tr>
+                <td><code>10-03</code></td>
+                <td>Pedir info de algo</td>
+                <td><code>Cod. 2</code></td>
+                <td>Unidad disponible que empieza patrulla</td>
+                <td><code>207</code></td>
+                <td>Secuestro</td>
+                </tr>
+                <tr>
+                <td><code>10-04</code></td>
+                <td>Afirmativo</td>
+                <td><code>Cod. 3</code></td>
+                <td>Sin luz ni sonido</td>
+                <td><code>211</code></td>
+                <td>Asalto a mano armada</td>
+                </tr>
+                <tr>
+                <td><code>10-05</code></td>
+                <td>Negativo</td>
+                <td><code>Cod. 4</code></td>
+                <td>Luz sin sonido</td>
+                <td><code>215</code></td>
+                <td>Tiroteo</td>
+                </tr>
+                <tr>
+                <td><code>10-06</code></td>
+                <td>Parada de tráfico</td>
+                <td><code>Cod. 5</code></td>
+                <td>Luz y sonido</td>
+                <td><code>242</code></td>
+                <td>Agresión</td>
+                </tr>
+                <tr>
+                <td><code>10-08</code></td>
+                <td>Espera asignación</td>
+                <td><code>Cod. 6</code></td>
+                <td>Patrullando por la zona (buscando)</td>
+                <td><code>254V</code></td>
+                <td>Persecución en auto</td>
+                </tr>
+                <tr>
+                <td><code>10-09</code></td>
+                <td>Repita</td>
+                <td><code>Cod. 7</code></td>
+                <td>Parada técnica</td>
+                <td><code>254P</code></td>
+                <td>Persecución a pie</td>
+                </tr>
+                <tr>
+                <td><code>10-10</code></td>
+                <td>Fuera de servicio</td>
+                <td><code>Cod. 9</code></td>
+                <td>Sujeto en búsqueda y captura</td>
+                <td><code>320</code></td>
+                <td>Tráfico de drogas</td>
+                </tr>
+                <tr>
+                <td><code>10-14</code></td>
+                <td>Sospechoso</td>
+                <td><code>Cod. 10</code></td>
+                <td>Delito flagrante</td>
+                <td><code>415</code></td>
+                <td>Disturbios - peleas</td>
+                </tr>
+                <tr>
+                <td><code>10-15</code></td>
+                <td>Sujeto en custodia</td>
+                <td><code>Cod. 11</code></td>
+                <td>Situación actual</td>
+                <td><code>417</code></td>
+                <td>Sujeto armado</td>
+                </tr>
+                <tr>
+                <td><code>10-20</code></td>
+                <td>Ubicación</td>
+                <td><code>Cod. 12</code></td>
+                <td>Falsa alarma</td>
+                <td><code>444</code></td>
+                <td>Disparos con policía implicada</td>
+                </tr>
+                <tr>
+                <td><code>10-22</code></td>
+                <td>Ir a comisaría</td>
+                <td><code>Cod. 37</code></td>
+                <td>Vehículo robado y reportado</td>
+                <td><code>480</code></td>
+                <td>Atropello y fuga</td>
+                </tr>
+                <tr>
+                <td><code>10-23</code></td>
+                <td>A la espera</td>
+                <td><code>Cod. 100</code></td>
+                <td>Bloqueo con patrulla</td>
+                <td><code>487V</code></td>
+                <td>Robo de vehículo importado</td>
+                </tr>
+                <tr>
+                <td><code>10-25</code></td>
+                <td>Traslado detenido</td>
+                <td>Clave Robert</td>
+                <td>Autorización de disparos</td>
+                <td><code>487</code></td>
+                <td>Robo mayor</td>
+                </tr>
+                <tr>
+                <td><code>10-31</code></td>
+                <td>Sin novedad</td>
+                <td><code>QRR</code></td>
+                <td>Policía en peligro real</td>
+                <td><code>488</code></td>
+                <td>Robo menor</td>
+                </tr>
+                <tr>
+                <td><code>10-37</code></td>
+                <td>Grúa</td>
+                <td><code>6-ADAM</code></td>
+                <td>Refuerzos</td>
+                <td><code>505</code></td>
+                <td>Conducción temeraria</td>
+                </tr>
+                <tr>
+                <td><code>10-38</code></td>
+                <td>Ambulancia</td>
+                <td></td>
+                <td></td>
+                <td><code>510</code></td>
+                <td>Carrera o exceso de velocidad</td>
+                </tr>
+                <tr>
+                <td><code>10-40</code></td>
+                <td>Disponibilidad</td>
+                <td></td>
+                <td></td>
+                <td><code>586</code></td>
+                <td>Estacionamiento ilegal</td>
+                </tr>
+                <tr>
+                <td><code>10-50</code></td>
+                <td>Accidente</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                </tr>
+                <tr>
+                <td><code>10-95</code></td>
+                <td>Procesamiento</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                </tr>
+                <tr>
+                <td><code>10-97</code></td>
+                <td>Llegada a llamado</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                </tr>
+                <tr>
+                <td><code>10-98</code></td>
+                <td>Alerta finalizada</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- seguimos con la info...-->
+    </div>
+<!-- PATRULLAJE -->
+    <div class="content-section" data-section="art8">  
+        <h2>Patrullaje LSPD - SHERIFF</h2>
+        <h3>Unidades de Patrullaje </h3>
+        <ul class="numerada">
+            <li><strong>Unidad Unión: </strong><strong>Esta unidad es unipersonal</strong> y generalmente patrulla en coche o mery. Su función principal es responder a los avisos <strong>6 – Adam</strong> y situaciones menores como robos de vehículos que no impliquen un <em>alto riesgo</em>. Solo los agentes con un rango mínimo de <strong>Oficial I o superior</strong> pueden patrullar en la <strong>Unidad Unión</strong>.</li>
+            <li><strong>Unidad binomio: </strong><strong>Es la unidad más comúnmente utilizada</strong>, compuesta por dos agentes. No tiene preferencias específicas en la asignación de avisos y debe operar bajo los principios de <em>oportunidad, congruencia y proporcionalidad</em> al responder a los avisos.</li>
+            <li><strong>Unidad Trinomio: </strong><strong>Unidad compuesta por tres agentes asignados como mando vea correspondiente</strong> (dos agentes en una patrulla y un agente en mary). No tiene preferencias específicas en la asignación de avisos y debe operar bajo los principios de <em>oportunidad, congruencia y proporcionalidad</em> al responder a los avisos.</li>
+            <li><strong>Unidad Mary: </strong><strong>Compuesta por dos agentes en moto</strong>, y en casos excepcionales con autorización del mando, hasta tres agentes (dos en Mary y uno en patrulla). Tiene prioridad en los avisos relacionados con drogas, robos de motos y situaciones de <strong>6 – Adam</strong> que requieran su intervención. Los miembros de la unidad motorizada tendrán prioridad para ser asignados a la <strong>Unidad Mary</strong>.</li>
+            <li><strong>Unidad Pegasus / Agila: </strong><strong>Compuesta por un helicóptero policial</strong> tripulado por uno a cuatro agentes. Se recomienda un mínimo de dos agentes: el <strong>piloto</strong> y el <strong>copiloto</strong> encargados de la cámara térmica y las comunicaciones por radio. En situaciones necesarias y peligrosas, pueden unirse dos agentes adicionales en la parte trasera del helicóptero, equipados con armas y la habilidad de descender en *rápel* a zonas peligrosas.</li>
+        </ul>
+        <h3>Unidades de Patrullaje Especiales del LSPD</h3>
+        <ul class="numerada">
+            <li><strong>Unidad King: </strong><strong>Es la unidad de seguimiento</strong>, compuesta por agentes vestidos de civil y vehículos no reconocibles. Es exclusiva de la <strong>División de Investigación</strong> y solo sus miembros tienen autorización para usarla cuando sea necesario.</li>
+            <li><strong>Unidad SWAT: (David 10 – 20)</strong><strong>Compuesta por agentes de la División del SWAT</strong>, opera a partir del nivel de <strong>alerta roja 3</strong>. Consta de un mínimo de cuatro agentes y patrulla en vehículos 4x4 con cuatro agentes en cada uno. Su función principal es responder a situaciones de tiroteo, secuestros y avisos que involucren armas letales.</li>
+            <li><strong>Unidad TAC: </strong><strong>Se utiliza para coordinar incidencias</strong> en las que varias unidades deben trabajar juntas y necesitan una comunicación eficiente. Por ejemplo, cuando múltiples unidades deben responder a un atraco a una joyería, pueden asignarse a una frecuencia <strong>"TAC"</strong> para colaborar en la resolución de la incidencia. Permite una mejor coordinación y comunicación entre unidades en situaciones complejas.</li>
+        </ul>
+<!-- ROBOS -->
+    <div class="content-section" data-section="art9">  
+        <h2>Reglamento Robos</h2>
+        <h3>Robos Chicos (Casas / Tiendas)</h3>
+            <ul class="numerada">
+                <li><strong>Asaltantes:</strong> Máximo <strong>2</strong></li>
+                <li><strong>Policías:</strong> Máximo <strong>3</strong></li>
+                <li><strong>Rehenes permitidos:</strong> Máximo <strong>1</strong></li>
+                <li><strong>Vehículo:</strong> Máximo <strong>1 Vehículo/Moto</strong> por parte de los asaltantes</li>
+                <li><strong>Disponible para:</strong> <em>Cualquier ciudadano</em></li>
+                <li><strong>Armamento permitido:</strong> <em>arma blanca o pistola 9 mm</em></li>
+                <li><strong>Cooldown:</strong> <strong>30 minutos</strong></li>
+                <li><strong>Prohibido</strong> robar con vehículos propios y vehículos addon</li>
+            </ul>
+        <h3>Robos Medianos: (Ammu Nation / Flecca / Chatarreria / Joyeria)</h3>
+            <ul class="numerada">
+                <li><strong>Asaltantes:</strong> Mínimo <strong>4</strong>, Máximo <strong>6</strong>. (<em>El 65% tiene que estar dentro del lugar</em>)</li>
+                <li><strong>Policías:</strong> Mínimo <strong>5</strong>, Máximo <strong>7</strong></li>
+                <li><strong>Rehenes permitidos:</strong> Máximo <strong>4</strong></li>
+                <li><strong>Vehículo:</strong> Máximo <strong>1 vehículo</strong> por parte de los asaltantes</li>
+                <li><strong>Disponible para:</strong> <em>Organizaciones Criminales</em></li>
+                <li><strong>Armamento permitido:</strong> <em>Pistola 9mm</em></li>
+                <li><strong>Cooldown:</strong> <strong>30 minutos</strong></li>
+                <li><strong>Prohibido</strong> robar con vehículos propios y vehículos addon</li>
+            </ul>
+        <h3>Robos Grandes: (Banco Central)</h3>
+            <ul class="numerada">
+                <li><strong>Asaltantes:</strong> Mínimo <strong>6</strong>, Máximo <strong>10</strong></li>
+                <li><strong>Policías:</strong> Mínimo <strong>7</strong>, Máximo <strong>11</strong></li>
+                <li><strong>Rehenes permitidos:</strong> <strong>6</strong></li>
+                <li><strong>Vehículo:</strong> <strong>2 vehículos</strong> por parte de los asaltantes</li>
+                <li><strong>Disponible para:</strong> <em>Organizaciones Criminales</em></li>
+                <li><strong>Armamento permitido:</strong> <em>SMG o Rifles</em></li>
+                <li><strong>Cooldown:</strong> <strong>48 horas</strong></li>
+                <li><strong>Prohibido</strong> robar con vehículos propios y vehículos addon</li>
+            </ul>
+        <h2>PROHIBIDO ROBAR A CIVILES</h2>
+        <p><span style="color:#a36d09"><strong>Advertencia:</strong> Robar a civiles está estrictamente prohibido y constituye una violación grave del <strong>Fairplay</strong>. Los infractores enfrentarán sanciones severas.</span></p>
+    </div>
+
+    <!-- DROGA -->
+    <div class="content-section" data-section="art10">  
+        <h2>Venta de Droga</h2>
+        <ul>
+            <li><strong>Se requieren al menos 2 policías en servicio</strong> para realizar la venta.</li>
+            <li>Al recibir un entorno de venta de drogas, acuden con la intención de <strong>revisar a la persona y detenerla en caso de encontrarle infraganti de delito</strong>, no se acude con la intención de tirotearse.</li>
+            <li>Está prohibido iniciar tiroteos en zonas de venta de droga; se debe iniciar un <strong>254v</strong> y, en caso de que el delincuente no tenga escapatoria o no pueda huir de la policía, se podrá utilizar <strong>arma de fuego por ambos lados</strong>.</li>
+        </ul> </div>
+    <!-- CACHEO -->
+    <div class="content-section" data-section="art11">  
+        <h2>CACHEOS</h2>
+        <p><strong>Los cacheos a civiles siempre se deberán realizar justificadamente.</strong> Por ejemplo, para cachear a un usuario en un punto de venta de droga se deberá ver al mismo realizando la venta. No basta con que solo esté en el punto.</p>
+        <h3>En estas circunstancias se podrá cachear a los civiles:</h3>
+        <ul>
+            <li><strong>Al finalizar una persecución.</strong></li>
+            <li><strong>Al finalizar un robo.</strong></li>
+            <li><strong>Cuando una persona se niega a identificarse.</strong></li>
+            <li><strong>Cuando una persona tiene el rostro tapado y se niega a quitarse la máscara o casco.</strong></li>
+            <li><strong>Cuando una persona no acata las órdenes de la policía y la misma está relacionada con algún hecho delictivo.</strong></li>
+        </ul>
+        <p><span class="pg-rojo"><strong>NO EXISTE EL CACHEO PREVENTIVO.</strong></span></p>
+    <!-- AVISO ROBOS -->
+    <div class="content-section" data-section="art12">  
+        <h2>AVISO DURANTE LOS ROBOS</h2>
+        <p><strong>Los atracadores siempre deben avisar a la policía</strong> de que se ha realizado un <strong>ROBO/SECUESTRO</strong> mediante el comando <em>/entorno</em> cuando estén secuestrando o antes de entrar en el local donde se efectuará el robo.</p>
+        <p><strong>Los atracadores deben tirar un /entorno</strong>, describiendo en qué tipo de vehículo estarían realizando el robo y la cantidad de atracadores. (<em>armamento especificar</em>).</p>
+    <!-- NEGOCIACIONES -->
+    <div class="content-section" data-section="art13">  
+        <h2>Negociaciones</h2>
+        <p><strong>Uno siempre toma el mando para negociar con el atracador</strong>, este sujeto no puede ser cambiado en medio de la negociación y solo puede pedir negociar con otro atracador si es estrictamente necesario. No puede aceptar cosas que no tengan sentido y debe hacer de la mejor manera su negociación para valorar la vida de los rehenes. No puede, bajo ningún punto de vista, generar conflicto.</p>
+        <ul>
+            <li><strong>Se recalca:</strong> El policía que negocie es el único que estará enfrente al atracador/res, no se aceptará más que negocien 5 policías pegados a los delincuentes hablando cosas innecesarias.</li>
+            <li>En la negociación, el resto de miembros de policía que estén en el lugar del hecho se pondrán a resguardo, ya que lo principal es valorar la vida de tu personaje.</li>
+            <li>La vida de los rehenes tiene un valor, pero no quiere decir que sean flexibles en las negociaciones.</li>
+            <li>Si no se llega a un acuerdo con los atracadores sobre los rehenes, se debe acordar por <em>OOC</em> para tirar dados; el mayor número gana la negociación.</li>
+            <li>Se puede negociar para quitar helicóptero y mary; todo depende de lo que pida el atracador.</li>
+        </ul>
+        <h3>Opciones de Negociación</h3>
+            <p><span class ="pg-rojo"><strong>Un (1) rehén:</strong></span></p>
+            <p><strong>Salida limpia, segundos, huida limpia, mary, códigos policiales.</strong> <i>(Traten de entender que siempre van a tener opciones siendo policía para poder tener ventaja en su negociación).</i> En todo caso, para quitar un <strong>helicóptero</strong> será necesario <strong>(2) rehenes</strong>.</p>
+        <h3>IMPORTANTE</h3>
+        <ul class="numerada">
+            <li><strong>No se puede matar al policía</strong> si coopera en todo momento.</li>
+            <li>No está permitido robar <strong>equipamiento policial</strong> (chaleco, armas, vendas, radio, balas y tableta), pero sí lo demás.</li>
+            <li><em>No se pueden iniciar roles agresivos desde vehículos.</em></li>
+            <li><em>No se permite acampar en el lugar del robo.</em></li>
+            <li>Debes tener los <strong>objetos necesarios</strong> para completar un atraco.</li>
+            <li>No mover cuerpos de usuarios para robar objetos.</li>
+            <li><strong>No se puede robar a un usuario muerto</strong> sin un rol previo.</li>
+            <li>Se debe respetar un <strong>intervalo de 30 minutos</strong> entre robos.</li>
+            <li><em>Prohibido robar vehículos de facciones</em> (policía, mecánicos, etc.).</li>
+            <li>No se permite ningún atraco <strong>30 minutos antes del reinicio del servidor</strong>.</li>
+            <li><strong>Los policías siempre tienen que ser +1</strong>, si son +2 <em>ES SANCIÓN ADMINISTRATIVA.</em></li>
+            <li><em>Prohibido bugear animaciones (RADIO).</em></li>
+            <li><em>Están prohibidos los bugs de ropa.</em></li>
+            <li>Solo se puede utilizar <strong>cascos en robos grandes.</strong></li>
+            <li><strong>Está prohibido disparar a la libanesa</strong>, es decir, usar a “Q”.</li>
+            <li>Todo tiroteo tiene que tener un sentido y un rol que lo justifique; en caso de ser un tiroteo que solo incita el DM y no sea rol pactado, tendrá una <strong>sanción correspondiente.</strong></li>
+            <li><em>Prohibido iniciar tiroteo en zona segura</em> (COMISARÍA, HOSPITAL, TIENDA DE ROPAS, PELUQUERÍA).</li>
+            <li><strong>No está permitida la venta de armas</strong> (ni armamento policial, ni armamento civil; tales como cosas confiscadas o retiradas).</li>
+            <li><strong>No está permitida la venta de información.</strong></li>
+        </ul>
+    </div> 
+    <!-- TIROTEO BANDAS -->
+    <div class="content-section" data-section="art14">  
+    <h2>Tiroteo entre bandas</h2>
+        <p>El entorno tendrá que ser enviado por algún miembro de la banda ROLEANDO y entendiendo que el entorno lo envía una 3ra persona que está viendo los hechos. En este entorno tendrá que estar aclarado COMO MÍNIMO: Cantidad de personas, colores de las bandas, armamento, lugar.</p>
+        <p>Una vez enviado el entorno, correrá el tiempo de 10min. Una vez terminado el tiempo aún si en dicho tiempo no terminaron por abatirse todos los miembros de la banda rival, la policía podrá acudir a la zona. La policía tendrá la libertad de decidir qué hacer en el momento por ejemplo: En caso de que haya un bando "perdedor" y uno "ganador", elegirá si perseguir al ganador o quedarse con el perdedor y realizar sus respectivos procesos.</p>
+        <p>En el caso de que en el tiempo de 10 min no terminaron por abatirse entre dichas bandas, la policía decidirá qué hacer, si intervenir en el tiroteo o no. También deberán mandar el entorno con la cantidad de miembros que sobrevivieron, para así en el caso de persecución la policía lo hará con la cantidad correspondiente. <i>Por ejemplo: Si sobreviven 2 la policía los perseguirá siendo 4. Siempre serán dos más de la cantidad que sobrevivan.</i></p>
+        <ul class="numerada">
+            <li><strong>En el caso de que la policía acuda después de los 10 minutos</strong>, sabrá en el momento que tiene el riesgo de ser disparado una vez llegue a la zona. Esto también incluye <em>arriba del vehículo.</em></li>
+            <li><strong>La policía deberá usar el mismo armamento que los sujetos en disputa.</strong></li>
+            <li>La cantidad de integrantes de las bandas del rol de tiroteo será de <strong>8 por lado.</strong></li>
+            <li>La cantidad de integrantes de la policía que podrán acudir será de <strong>9.</strong></li>
+            <li><strong>En el caso de que los integrantes de la banda al cual decidieron perseguir, ingresen a su barrio</strong> sabiendo que habrá más integrantes de la misma allí, podrán acudir con la malla entera, disponible en el momento.</li>
+            <li>Cuando la persecución inicie, y en esta se cumplan los requisitos mencionados anteriormente en el apartado de persecuciones, estarán obligados a <strong>detener el vehículo.</strong> La continuación de la persecución con estas ruedas pinchadas será considerado <em>PG</em>.</li>
+            <li>En el caso de no aclarar en el entorno cuántos sujetos son, la policía podrá acudir con toda la malla disponible en el momento.</li>
+            <li>En caso de no mandar el entorno con los requisitos mínimos, la policía podrá acudir sin previo aviso, ya que solo tendrán alerta de disparos. También podrán detener al que se considere sospechoso.</li>
+        </ul>
+        <div class="card danger"> 
+            <p><span style="color: #208441;"><strong>Consejo:</strong> Envíe un entorno claro y detallado (cantidad de personas, colores, armamento, lugar) para garantizar un rol justo y evitar malentendidos con la policía. </span></p>
+        </div>
+    </div> 
+<!-- PERSECUCIONES ROBO -->
+<h1>Reglas para Persecuciones durante Robos</h1>
+    <div class="content-section" data-section="art15">  
+    <H2>Persecución Obligatoria</H2>
+        <p>Se debe iniciar la persecución en cualquier tipo de robo.</p>
+    </div>
+    <!-- Corte de Negociaciones -->
+    <div class="content-section" data-section="art16">  
+    <h2>Corte de Negociaciones</h2>
+        <p>Después de 30 segundos sobre las vías del tren, se considerará como corte de negociaciones.</p>
+        <p>30 segundos en contramano.</p>
+        <p>Conducción temeraria (en el caso de atropellar a civiles o poner en riesgo la vida de los civiles) En todo caso este corte de negociación será supervisado por el rango a cargo de la operación y notificado a mando para supervisar la persecución y aprobar el corte de negociación.</p>
+    </div>
+        <!-- Saltos o Callejones -->
+    <div class="content-section" data-section="art17">  
+    <h2>Uso de Saltos o Callejones</h2>
+        <p>Se pueden utilizar saltos o callejones siempre que respeten un mínimo de coherencia con la realidad.</p>
+    </div>
+        <!-- Disparos durante la Persecución -->
+    <div class="content-section" data-section="art18">  
+    <h2>Disparos durante la Persecución</h2>
+        <p>No se puede disparar a los vehículos en persecución sin dar al menos 3 avisos claros.</p>
+        <div class="card danger"> 
+            <p><span  style="color:#a36d09"><strong>Advertencia: </strong>Evite disparar a vehículos en persecución sin dar al menos 3 avisos claros. Esto constituye una violación del <strong>Fairplay</strong> y puede resultar en sanciones.</span></p>
+        </div>
+    </div>    
+    <div class="content-section" data-section="art19">  
+        <!-- Indicación del Motivo de la Detención -->
+        <h2>Indicación del Motivo de la Detención</h2>
+        <p>Antes de leer los derechos a un sospechoso, se debe indicar el motivo de su detención de manera clara y precisa.</p>
+        <div class="card danger"> 
+            <p><span style="color: #208441;"><strong>Consejo:</strong> Indique siempre el motivo de la detención de forma clara para evitar malentendidos y garantizar un procedimiento justo y transparente. </span></p>
+        </div>
+        <!-- Derechos en Dependencias Policiales -->
+        <h3>Lectura de Derechos en Dependencias Policiales</h3>
+            <p>Los derechos deben ser leídos antes de ingresar a dependencias policiales, a menos que exista una situación específica de peligro que lo impida.</p>
+        <!-- Derechos del Detenido -->
+        <h3>Derechos del Detenido</h3>
+            <ul>
+                <li>Tiene derecho a saber el motivo de la detención (se le explica los motivos como corresponde).</li>
+                <li>Tiene derecho a guardar silencio, todo lo que diga podrá y será utilizado en su contra.</li>
+                <li>Tiene derecho a no responder ninguna pregunta que se le formule.</li>
+                <li>Tiene derecho a un abogado (en caso de no ser una detención flagrante).</li>
+                <li>Tiene derecho a comida, bebida y asistencia sanitaria en caso de que lo requiera.</li>
+                <li>Tiene derecho a una llamada de un minuto frente a un oficial de la policía para informar sobre la situación en la que se encuentra.</li>
+            </ul>
+        <!-- Excepción para Detenidos Inconscientes --> 
+        <h3>Excepción para Detenidos Inconscientes</h3>
+            <p>Si el detenido entra inconsciente a dependencias, los derechos no serán leídos en ese momento, pero se harán antes de aplicar sanciones.</p>
+        <!-- NO leer los derechos -->
+        <h3>Consecuencia de NO leer los derechos</h3>
+            <p>Si un oficial no lee los derechos o lo hace incorrectamente, el detenido puede solicitar el "habeas corpus", lo que resultará en su liberación de cargos y posibles sanciones económicas.</p>
+    </div>
+    <!-- CAMARAS -->
+    <div class="content-section" data-section="art20">  
+    <h2>Camaras de Seguridad</h2>
+    <p><strong>Las cámaras visibles distribuidas en toda la ciudad</strong> podrán ser roleadas para obtener grabaciones de lugares que, de manera <em>IC</em>, no tengan un usuario encargado de ese local. Se deberá solicitar al departamento de policía que lo solicite al local; esto mismo aplica para edificios y agencias del gobierno.</p>
+    <p><strong>Los BodyCam en los uniformes de la policía</strong> deben ser visibles para poder rolear la grabación de la misma. La body cam siempre tomará video solamente de todo lo que tenga delante.</p>
+    <p><strong>Las cámaras en las patrullas</strong> también tomarán video únicamente de todo lo que tengan delante.</p>
+
+    <!-- Reporte a un Policía -->
+    <div class="content-section" data-section="art21">  
+        <h2>Reporte a un Policía</h2>
+        <p>Para realizar un reporte de manera OOC a un miembro de la policía se deberá abrir un ticket en el discord explicar lo sucedido y aportar las pruebas de lo que consideran que se realizó de mala manera por los miembros de la policía.</p>
+        <div class="card danger"> 
+            <p><span style="color: #208441;"><strong>Consejo:</strong> Prepare un reporte claro y detallado en el ticket de Discord, incluyendo pruebas específicas, para facilitar la resolución de cualquier problema con un oficial. </span></p>
+        </div>
+    </div> 
+    <!-- Armamento y Objetos Confiscado -->
+    <div class="content-section" data-section="art22">  
+        <h2>Armamento y Objetos Confiscado</h2>
+        <p>Los armamentos y objetos confiscados de civiles deberán guardar en el almacén de evidencias de la comisaría, ningún oficial deberá de quedarse con lo confiscado para su uso personal o venta.</p>
+    </div> 
+    <!-- Multas --> 
+    <div class="content-section" data-section="art23">
+    <h2>MULTAS</h2>    
+    <ul>
+        <li>Si una persona tiene <strong>+120 multas acumuladas</strong> en su historial, aunque sean pagadas, igualmente se le trasladará a <strong>Federal Perpetua (CK)</strong>.</li>
+        <li>La policía tiene la obligación de <strong>organizar un traslado a federal</strong> del delincuente.</li>
+        <li>En caso de tener más de <strong>$200.000 en multas impagas</strong>, se debe ingresar una <em>nota en la tablet policial</em> en el perfil del delincuente, indicando que tiene <strong>48 horas</strong> para abonar; de lo contrario, se gestionará el traslado a federal.</li>
+        <li>Si un <strong>Sargento Primero</strong> hasta el rango de <strong>Director</strong> es secuestrado por una facción delictiva y esto ocurre <strong>más de 3 veces</strong>, se realizará un <strong>traslado a federal permanente</strong>. Esto solo se efectuará si la persona que secuestró al oficial es procesada en más de 3 ocasiones. <em>Siempre dejar nota</em> en el perfil del delincuente indicando que fue uno de los involucrados en el secuestro.</li>
+    </ul> </div>
+<!-- ISLAS --> 
+<h1>INGRESO  ZONAS Rojas</h1>
+<p>A continuación se detallan las limitaciones, requisitos y procedimientos que el cuerpo policial deberá cumplir para el ingreso a las denominadas Zonas Rojas.</p>
+<h2>Ingreso a Islas [Cayo Perico & RoxWood]</h2>
+<div class="content-section" data-section="art24"> 
+    <ul>
+        <li>Para ingresar a las Islas debe haber más de <strong>+12 POLICIAS</strong> en servicio</li>
+        <li>En caso de ser abatidos en unas de las islas se debe tirar de la E sin importar por que haya ems en servicio (Se debe rolear PKT) </li>
+        <li><strong>Se debe tener en cuenta que es una zona peligrosa,</strong> por más que haya un llamado de disparo en la zona, <em>no se debe acudir a menos que sean +12 policías.</em></li>
+        <li>El armamento para poder ingresar a las islas, dependiendo del llamado que sea, deberá ser de <strong>clase C</strong> o <strong>clase D</strong>.</li>
+        <li>Informar por <strong>/an</strong> que la <strong>LSPD</strong> ingresará a la zona de <strong>Cayo Perico</strong> y mencionar que se toma como <em>zona roja</em>, advirtiendo que cualquier civil será <strong>abatido</strong> en la zona sin previo aviso.</li>
+        <li>En la isla de <strong>Roxwood</strong>, en caso de alerta por venta de droga (320) o disparo (215), se podrá acudir con 2 policías, o con 3 en caso de no visualizar un entorno, especificando la cantidad de sujetos.</li>
+    </ul>    
+</div>
+<!-- FAVELAS -->
+<div class="content-section" data-section="art25"> 
+<h2>INGRESO A FAVELAS</h2>
+    <ul>
+        <li>Para poder ingresar a las <strong><em>zonas rojas de las favelas</em></strong> se debe contar con <strong>+10 policías en servicio</strong>.</li>
+        <li>Tipo de armamento permitido para el ingreso: <strong><em>Clase B, C y D</em></strong>.</li>
+        <li>En caso de que la policía pierda el enfrentamiento, deberán <strong><em>tirar de la E (Rolear PKT)</em></strong>, ya que al ser <strong><em>zona roja</em></strong> los médicos no pueden ingresar.</li> </ul>    
+</div> 
+     
+<!-- ORDEN 
+    <ul class="numerada"></ul>
+        <ul class="subletra"></ul>
+            <ul class="subnumero"></ul>-->
+    <!-- XXXXX -- >
+    <div class="content-section" data-section="artX">  
+        <h2>XXXXXXXXX</h2>
+        <ul class="numerada">
+            <li></li>
+        </ul>
+        <div class="card danger"> 
+        <p><span  style="color:#a36d09"><strong>Advertencia:</strong>ZZZZZZZZZZZZZZZZZZZZZZ</span></p>
+        <p><span style="color: #208441;"><strong>Consejo:</strong> ZZZZZZZ </span></p>
+        </div>
+    </div> 
+-->
+    <footer>
+        <p>&copy; 2025 Geo Life. All rights reserved. </p>
+    </footer>
+        <script src="script-normativas.js"></script>
+  </body>
+</html>1

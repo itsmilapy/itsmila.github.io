@@ -1,0 +1,2673 @@
+<script type="text/javascript">
+ var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+</script>
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   TIENDA - GEO LIFE RP
+  </title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+  <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" referrerpolicy="no-referrer" rel="stylesheet">
+   <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0a0a0a;
+      color: #e0e0e0;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.95), rgba(20, 20, 20, 0.9));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 2rem;
+      z-index: 100;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    }
+
+    header .logo-container {
+      display: flex;
+      flex-direction: column;
+    }
+
+    header .logo {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 1px;
+    }
+
+    header .server-info {
+      font-size: 0.9rem;
+      color: #a0a0a0;
+      margin-top: 0.3rem;
+    }
+
+    nav a {
+      margin: 0 1.2rem;
+      color: #e0e0e0;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #ff0000;
+      transform: scale(1.05);
+    }
+
+    section {
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      margin-top: 80px;
+      animation: fadeIn 1s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 1.8rem;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .section-text {
+      font-size: 1.1rem;
+      color: #b0b0b0;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .store-category {
+      margin-bottom: 3rem;
+    }
+
+    .category-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.5rem;
+      border-left: 4px solid #ff0000;
+    }
+
+    .category-title i {
+      color: #ff0000;
+      transition: transform 0.3s ease;
+    }
+
+    .category-title.active i {
+      transform: rotate(90deg);
+    }
+
+    .store-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .store-items.hidden {
+      display: none;
+    }
+
+    .store-item {
+      background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .store-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(255, 0, 0, 0.2);
+    }
+
+    .store-icon {
+      font-size: 3rem;
+      color: #ff0000;
+      margin-bottom: 1.2rem;
+    }
+
+    .store-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 0.6rem;
+    }
+
+    .store-price {
+      font-size: 1rem;
+      color: #d0d0d0;
+      margin-bottom: 1.2rem;
+    }
+
+    .store-button {
+      display: inline-block;
+      padding: 0.6rem 1.2rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      background: #ff0000;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .store-button:hover {
+      background: #e60000;
+      transform: scale(1.05);
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 200;
+      overflow-y: auto;
+      animation: slideIn 0.5s ease-in-out;
+    }
+
+    .modal.show {
+      display: block;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(100%); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-content {
+      background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+      max-width: 1000px;
+      margin: 5rem auto;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      font-size: 1.5rem;
+      color: #ff0000;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .modal-close:hover {
+      color: #e60000;
+    }
+
+    .modal-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .vehicle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .vehicle-card {
+      background: #2a2a2a;
+      border-radius: 8px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    vehicle-media {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 3px solid #ff0000;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .vehicle-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 15px rgba(255, 0, 0, 0.2);
+    }
+
+    .vehicle-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+    }
+
+    .vehicle-description {
+      font-size: 0.9rem;
+      color: #b0b0b0;
+      margin-bottom: 1rem;
+    }
+
+    .vehicle-price {
+      font-size: 0.95rem;
+      color: #d0d0d0;
+      margin-bottom: 1rem;
+    }
+
+    .vehicle-button {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      background: #ff0000;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .vehicle-button:hover {
+      background: #e60000;
+      transform: scale(1.05);
+    }
+
+    .vehicle-image {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+      }
+
+      header {
+        justify-content: center;
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+      }
+
+      .category-title {
+        font-size: 1.3rem;
+      }
+
+      .store-item {
+        padding: 1.5rem;
+      }
+
+      .modal-content {
+        margin: 2rem 1rem;
+        padding: 1.5rem;
+      }
+
+      .vehicle-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .vehicle-image {
+        height: 120px; /* Altura más pequeña para móviles */
+      }
+    }
+
+    footer {
+      background: linear-gradient(180deg, rgba(20, 20, 20, 0.9), rgba(0, 0, 0, 0.95));
+      text-align: center;
+      padding: 2.5rem;
+      color: #808080;
+      font-size: 0.9rem;
+      margin-top: 3rem;
+      
+    }
+    .vehicle-media {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+  
+.store-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.logo img {
+  height: 40px;
+  object-fit: contain;
+}
+   </style>
+  </link>
+ </head>
+ <body>
+  <header>
+   <div class="logo-container">
+    <div class="logo">
+     <img alt="Geo Life Logo" src="imagenes/personajes/discord-logo.gif" style="height: 40px; object-fit: contain;"/>
+    </div>
+    <div class="server-info">
+    </div>
+   </div>
+   <nav>
+    <a href="index.html">
+     INICIO
+    </a>
+    <a href="que.html">
+     ¿QUÉ ES GEO LIFE RP?
+    </a>
+    <a href="descargas.html">
+     DESCARGAS
+    </a>
+    <a href="normaprinci.html">
+     NORMATIVAS
+    </a>
+    <a href="tienda.html">
+     TIENDA
+    </a>
+   </nav>
+  </header>
+  <section id="tienda">
+   <h2 class="section-title">
+    TIENDA
+   </h2>
+   <p class="section-text">
+    Apoya a GEO LIFE RP y personaliza tu experiencia en el servidor con nuestra tienda. Adquira rangos VIP, vehículos exclusivos o acceso a facciones únicas. Todos los pagos son seguros y procesados a través de nuestra plataforma asociada, respetando las normativas de fair-play.
+   </p>
+   <div class="store-category">
+    <div class="category-title" onclick="toggleCategory('vips')">
+     <i class="fas fa-chevron-right">
+     </i>
+     VIPS
+    </div>
+    <div class="store-items" id="vips">
+     <div class="store-item">
+      <i class="fas fa-crown store-icon">
+      </i>
+      <div class="store-title">
+       VIP Plata
+      </div>
+      <div class="store-price">
+       $7 / mes
+      </div>
+      <p class="section-text">
+       Rango en el Discord y distintivo en el chat in-game.
+       <br/>
+       Descuento del 10% en todos los vehículos de las concesionarias.
+       <br/>
+       Prioridad en cola.
+       <br/>
+       Moto vanilla con full tunning.
+      </p>
+      <a class="store-button" href="https://discord.com/channels/982689245917478972/1367651995246137344">
+       COMPRAR
+      </a>
+     </div>
+     <div class="store-item">
+      <i class="fas fa-star store-icon">
+      </i>
+      <div class="store-title">
+       VIP Oro
+      </div>
+      <div class="store-price">
+       $19.99 / mes
+      </div>
+      <p class="section-text">
+       Rango en el Discord y distintivo en el chat in-game.
+       <br/>
+       Prioridad en cola.
+       <br/>
+       Descuento del 20% en todos los vehículos de las concesionarias.
+       <br/>
+       VIP en el Casino.
+       <br/>
+       Radio portátil.
+       <br/>
+       50k in-game.
+       <br/>
+       Auto vanilla full tunning.
+      </p>
+      <a class="store-button" href="https://discord.com/channels/982689245917478972/1367651995246137344">
+       COMPRAR
+      </a>
+     </div>
+     <div class="store-item">
+      <i class="fas fa-gem store-icon">
+      </i>
+      <div class="store-title">
+       VIP Diamante
+      </div>
+      <div class="store-price">
+       $29.99 / mes
+      </div>
+      <p class="section-text">
+       TRango en el Discord y distintivo en el chat in-game.
+       <br/>
+       Prioridad en cola.
+       <br/>
+       Descuento del 20% en todos los vehículos de las concesionarias.
+       <br/>
+       VIP en el Casino.
+       <br/>
+       Verificado en Twitter, Instagram y TikTok.
+       <br/>
+       Parlante portátil.
+       <br/>
+       Patineta/Skateboard
+       <br/>
+       50k in-game.
+       <br/>
+       .
+      </p>
+      <a class="store-button" href="https://discord.com/channels/982689245917478972/1367651995246137344">
+       COMPRAR
+      </a>
+     </div>
+    </div>
+   </div>
+   <div class="store-category">
+    <div class="category-title">
+     <i class="fas fa-car store-icon">
+     </i>
+     VEHÍCULOS
+    </div>
+    <div class="store-items">
+     <div class="store-item">
+      <i class="fas fa-car store-icon">
+      </i>
+      <div class="store-title">
+       Deportivo Personalizado
+      </div>
+      <div class="store-price">
+       $14.99
+      </div>
+      <p class="section-text">
+       Un vehículo deportivo único con diseño personalizado para destacar en Los Santos.
+      </p>
+      <button class="store-button" onclick="openModal('car-catalog')">
+       COMPRAR
+      </button>
+     </div>
+     <div class="store-item">
+      <i class="fas fa-motorcycle store-icon">
+      </i>
+      <div class="store-title">
+       Moto Exclusiva
+      </div>
+      <div class="store-price">
+       $9.99
+      </div>
+      <p class="section-text">
+       Una motocicleta de alta gama con detalles únicos, ideal para roles dinámicos.
+      </p>
+      <button class="store-button" onclick="openModal('motorcycle-catalog')">
+       COMPRAR
+      </button>
+     </div>
+    </div>
+   </div>
+   <div class="store-category">
+    <div class="category-title">
+     <i class="fas fa-user-shield store-icon">
+     </i>
+     FACCIONES
+    </div>
+    <div class="store-items">
+     <div class="store-item">
+      <i class="fas fa-mask store-icon">
+      </i>
+      <div class="store-title">
+       Acceso Banda
+      </div>
+      <div class="store-price">
+       30€
+      </div>
+      <p class="section-text">
+       Crea o únete a una banda callejera con cosméticos y armas exclusivas.
+      </p>
+      <a class="store-button" href="banda-benefits.html" target="_blank">
+       COMPRAR
+      </a>
+     </div>
+     <div class="store-item">
+      <i class="fas fa-user-secret store-icon">
+      </i>
+      <div class="store-title">
+       Acceso Mafia
+      </div>
+      <div class="store-price">
+       40€
+      </div>
+      <p class="section-text">
+       Lidera o participa en una mafia con acceso a recursos y roles de alto nivel.
+      </p>
+      <a class="store-button" href="mafia-benefits.html" target="_blank">
+       COMPRAR
+      </a>
+     </div>
+     <div class="store-item">
+      <i class="fas fa-skull-crossbones store-icon">
+      </i>
+      <div class="store-title">
+       Acceso Cartel
+      </div>
+      <div class="store-price">
+       50€
+      </div>
+      <p class="section-text">
+       Únete a un poderoso cartel con roles exclusivos.
+      </p>
+      <a class="store-button" href="cartel-benefits.html" target="_blank">
+       COMPRAR
+      </a>
+     </div>
+    </div>
+   </div>
+   <div class="store-category">
+    <div class="category-title" onclick="toggleCategory('pack-inicial')">
+     <i class="fas fa-chevron-right">
+     </i>
+     PACK INICIAL
+    </div>
+    <div class="store-items hidden" id="pack-inicial">
+     <!-- Pack Básico -->
+     <div class="store-item">
+      <i class="fas fa-rocket store-icon">
+      </i>
+      <div class="store-title">
+       Pack Inicial Básico
+      </div>
+      <div class="store-price">
+       5$
+      </div>
+      <p class="section-text">
+       🚗
+       <strong>
+        Pack Básico – “Vida Rápida”
+       </strong>
+       <br/>
+       <br/>
+       Incluye:
+       <br/>
+       💰 15.000$ en efectivo
+       <br/>
+       🚗 Auto vanilla de gama baja/media (a elección entre 3 modelos predeterminados)
+      </p>
+      <a class="store-button" href="https://discord.com/channels/982689245917478972/1367651995246137344">
+       COMPRAR
+      </a>
+     </div>
+     <!-- Pack Intermedio -->
+     <div class="store-item">
+      <i class="fas fa-fighter-jet store-icon">
+      </i>
+      <div class="store-title">
+       Pack Inicial Intermedio
+      </div>
+      <div class="store-price">
+       10$
+      </div>
+      <p class="section-text">
+       🏁
+       <strong>
+        Pack Mediano – “Arranque Sport”
+       </strong>
+       <br/>
+       <br/>
+       Incluye:
+       <br/>
+       💰 30.000$ en efectivo
+       <br/>
+       🏎️ Auto vanilla del concesionario (categoría Sports)
+       <br/>
+       👕 1 outfit personalizado
+       <br/>
+       📱 Celular con GPS
+       <br/>
+       🎁 BONUS: Licencia de conducir válida por 30 días IC
+      </p>
+      <a class="store-button" href="https://discord.com/channels/982689245917478972/1367651995246137344">
+       COMPRAR
+      </a>
+     </div>
+     <!-- Pack Premium -->
+     <div class="store-item">
+      <i class="fas fa-space-shuttle store-icon">
+      </i>
+      <div class="store-title">
+       Pack Inicial Premium
+      </div>
+      <div class="store-price">
+       25$
+      </div>
+      <p class="section-text">
+       👑
+       <strong>
+        Pack Premium – “Dominio Total”
+       </strong>
+       <br/>
+       <br/>
+       Incluye:
+       <br/>
+       💰 75.000$ en efectivo
+       <br/>
+       🏎️ Auto vanilla del concesionario (categoría Super Sports)
+       <br/>
+       👗 2 outfits exclusivos
+       <br/>
+       📱 Celular con GPS + cámara
+       <br/>
+       🗺️ Licencia de conducir + Licencia de armas
+       <br/>
+       🏠 Acceso a 1 garage mediano por 15 días IC
+       <br/>
+       🎁 BONUS: Kit de reparación + 1 ítem cosmético exclusivo (a elección)
+      </p>
+      <a class="store-button" href="https://discord.com/channels/982689245917478972/1367651995246137344">
+       COMPRAR
+      </a>
+     </div>
+    </div>
+   </div>
+   <div class="store-category">
+    <div class="category-title" onclick="toggleCategory('otros')">
+     <i class="fas fa-chevron-right">
+     </i>
+     OTROS
+    </div>
+    <div class="store-items hidden" id="otros">
+     <div class="store-item">
+      <i class="fas fa-unlock store-icon">
+      </i>
+      <div class="store-title">
+       Unban
+      </div>
+      <div class="store-price">
+       Contactar en Discord
+      </div>
+      <p class="section-text">
+       Levanta tu baneo del servidor y regresa a Los Santos. Servicio de un solo uso, requiere verificación con el staff vía Discord.
+      </p>
+      <a class="store-button" href="https://discord.com/invite/geolife">
+       COMPRAR
+      </a>
+     </div>
+     <div class="store-item">
+      <i class="fas fa-user-tie store-icon">
+      </i>
+      <div class="store-title">
+       Peds Exclusivos
+      </div>
+      <div class="store-price">
+       15€
+      </div>
+      <p class="section-text">
+       Personaliza tu personaje con modelos únicos y atuendos exclusivos para destacar en tu rol, desde trajes elegantes hasta skins temáticas.
+      </p>
+      <button class="store-button" onclick="openModal('peds-catalog')">
+       COMPRAR
+      </button>
+     </div>
+     <div class="store-item">
+      <i class="fas fa-home store-icon">
+      </i>
+      <div class="store-title">
+       Mansiones
+      </div>
+      <div class="store-price">
+       60€
+      </div>
+      <p class="section-text">
+       Vive el lujo en Los Santos con una mansión personalizable, garaje amplio y características exclusivas para un estilo de vida de élite.
+      </p>
+      <button class="store-button" onclick="openModal('mansions-catalog')">
+       COMPRAR
+      </button>
+     </div>
+    </div>
+   </div>
+   <p class="section-text">
+    <strong>
+     Términos y Condiciones:
+    </strong>
+    Todas las compras son finales y no reembolsables. Los ítems adquiridos no otorgan ventajas competitivas y cumplen con nuestras normativas de fair-play. Visita nuestro
+    <a href="https://discord.com/invite/geolife">
+     Discord oficial
+    </a>
+    para soporte con pagos o consultas.
+   </p>
+   <!-- Car Catalog Modal -->
+   <div class="modal" id="car-catalog">
+    <div class="modal-content">
+     <span class="modal-close" onclick="closeModal('car-catalog')">
+      ×
+     </span>
+     <h2 class="modal-title">
+      Catálogo de Autos - GEO LIFE RP
+     </h2>
+     <div class="vehicle-grid">
+      <div class="vehicle-card">
+       <img alt="Sports Car" class="vehicle-image" src="imagenes/autos/auto1.png"/>
+       <div class="vehicle-title">
+        - Nissan Skyline R32 WB!
+       </div>
+       <div class="vehicle-description">
+        Un deportivo de alta velocidad, ideal para carreras urbanas en Los Santos.
+       </div>
+       <div class="vehicle-price">
+        $25.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto2.png"/>
+       <div class="vehicle-title">
+        - SUBARU STANCED WRZ! 
+       </div>
+       <div class="vehicle-description">
+       Experimenta la fusión perfecta entre el rendimiento legendario de Subaru y una estética audaz y personalizada
+       </div>
+       <div class="vehicle-price">
+        $24.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="SUV" class="vehicle-image" src="imagenes/autos/auto3.png"/>
+       <div class="vehicle-title">
+        Toyota Supra MK5 'ZW Sports'
+       </div>
+       <div class="vehicle-description">
+        La fusión perfecta entre el rendimiento legendario de Subaru y una estética audaz, completamente personalizada
+       </div>
+       <div class="vehicle-price">
+        $35.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Tuner Car" class="vehicle-image" src="imagenes/autos/auto4.png"/>
+       <div class="vehicle-title">
+        Cafe Hello Kitty Bunny [Dinamic Lights]
+       </div>
+       <div class="vehicle-description">
+        Más que un simple espacio, es una experiencia inmersiva diseñada para deleitar tus sentidos y transportarte a un universo adorablemente iluminado.
+       </div>
+       <div class="vehicle-price">
+        $40.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Convertible" class="vehicle-image" src="imagenes/autos/auto5.png"/>
+       <div class="vehicle-title">
+        Honda Civic EG6 Spoon [90+ Tuning Parts] [Dinamic Lights] !
+       </div>
+       <div class="vehicle-description">
+        La leyenda de la pista. Un ícono con más de 90 piezas de tuning y luces dinámicas,
+       </div>
+       <div class="vehicle-price">
+        $35.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Camioneta" class="vehicle-image" src="imagenes/autos/auto6.png"/>
+       <div class="vehicle-title">
+        Nissan GTR R35 A Bathing Ape Edition [90+ Tuning Parts] [Dinamic Lights] !
+       </div>
+       <div class="vehicle-description">
+        Un GT-R R35 exclusivo con diseño A Bathing Ape, más de 90 piezas de tuning y luces dinámicas
+       </div>
+       <div class="vehicle-price">
+        $45.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <!-- Auto 4 - Video -->
+      <div class="vehicle-card">
+       <video autoplay="" class="vehicle-media" loop="" muted="" playsinline="">
+        <source src="videos/auto1.mp4" type="video/mp4"/>
+        Tu navegador no soporta el video.
+       </video>
+       <div class="vehicle-title">
+        Dinka Jester P-W
+       </div>
+       <div class="vehicle-description">
+         Experimenta una nueva dimensión de rendimiento y exclusividad con esta Toyota Supra P-W | RyF!
+       </div>
+       <div class="vehicle-price">
+        $40.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <!-- Auto 4 - Video -->
+      <div class="vehicle-card">
+       <video autoplay="" class="vehicle-media" loop="" muted="" playsinline="">
+        <source src="videos/auto2.mp4" type="video/mp4"/>
+        Tu navegador no soporta el video.
+       </video>
+       <div class="vehicle-title">
+        - Vapid Dominator GT !
+       </div>
+       <div class="vehicle-description">
+        El Vapid Dominator GT! ruge con potencia cruda y un estilo inconfundible.
+       </div>
+       <div class="vehicle-price">
+        $45.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <!-- Auto 4 - Video -->
+      <div class="vehicle-card">
+       <video autoplay="" class="vehicle-media" loop="" muted="" playsinline="">
+        <source src="videos/auto3.mp4" type="video/mp4"/>
+        Tu navegador no soporta el video.
+       </video>
+       <div class="vehicle-title">
+        - - Bravado Deepslider  !
+       </div>
+       <div class="vehicle-description">
+        La bestia definitiva para el off-road. El Bravado Deepsider! combina robustez inigualable y un diseño imponente, listo para conquistar cualquier terreno. 
+       </div>
+       <div class="vehicle-price">
+        $32.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <!-- Auto 4 - Video -->
+      <div class="vehicle-card">
+       <video autoplay="" class="vehicle-media" loop="" muted="" playsinline="">
+        <source src="videos/auto4.mp4" type="video/mp4"/>
+        Tu navegador no soporta el video.
+       </video>
+       <div class="vehicle-title">
+         Benefactor RS  !
+       </div>
+       <div class="vehicle-description">
+        Ingeniería alemana redefinida. El Benefactor RS! fusiona elegancia y prestaciones de élite. 
+       </div>
+       <div class="vehicle-price">
+        $60.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <!-- Auto 4 - Video -->
+      <div class="vehicle-card">
+       <video autoplay="" class="vehicle-media" loop="" muted="" playsinline="">
+        <source src="videos/auto5.mp4" type="video/mp4"/>
+        Tu navegador no soporta el video.
+       </video>
+       <div class="vehicle-title">
+        Benefactor Dubsta 6x6 
+       </div>
+       <div class="vehicle-description">
+        La bestia indomable. Potencia extrema y diseño arrollador, listo para conquistar cualquier terreno.
+       </div>
+       <div class="vehicle-price">
+        $29.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <!-- Auto 4 - Video -->
+      <div class="vehicle-card">
+       <video autoplay="" class="vehicle-media" loop="" muted="" playsinline="">
+        <source src="videos/auto6.mp4" type="video/mp4"/>
+        Tu navegador no soporta el video.
+       </video>
+       <div class="vehicle-title">
+        Canis SRR EXTREME ! !
+       </div>
+       <div class="vehicle-description">
+        La bestia indomable. Potencia extrema y diseño arrollador, listo para conquistar cualquier terreno.
+       </div>
+       <div class="vehicle-price">
+        $30.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <!-- Auto 4 - Video -->
+      <div class="vehicle-card">
+       <video autoplay="" class="vehicle-media" loop="" muted="" playsinline="">
+        <source src="videos/auto7.mp4" type="video/mp4"/>
+        Tu navegador no soporta el video.
+       </video>
+       <div class="vehicle-title">
+        - Maibatsu Sunrise R !
+       </div>
+       <div class="vehicle-description">
+        El amanecer de la velocidad. Estilo deportivo y rendimiento japonés de élite para conquistar el asfalto.
+       </div>
+       <div class="vehicle-price">
+        $45
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <!-- Auto 4 - Video -->
+      <div class="vehicle-card">
+       <video autoplay="" class="vehicle-media" loop="" muted="" playsinline="">
+        <source src="videos/auto8.mp4" type="video/mp4"/>
+        Tu navegador no soporta el video.
+       </video>
+       <div class="vehicle-title">
+        - Ubermacht S790 RR !
+       </div>
+       <div class="vehicle-description">
+        Superdeportivo de lujo para los verdaderos millonarios del RP.
+       </div>
+       <div class="vehicle-price">
+        $29.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <!-- Auto 4 - Video -->
+      <div class="vehicle-card">
+       <video autoplay="" class="vehicle-media" loop="" muted="" playsinline="">
+        <source src="videos/video12.mp4" type="video/mp4"/>
+        Tu navegador no soporta el video.
+       </video>
+       <div class="vehicle-title">
+        - Coquette XR5 !
+       </div>
+       <div class="vehicle-description">
+        Un clásico americano reinventado. Potencia brutal y estilo audaz, diseñado para dominar la carretera con elegancia y velocidad.
+       </div>
+       <div class="vehicle-price">
+        $34.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="modal" id="car-catalog">
+       <div class="modal-content">
+        <span class="modal-close" onclick="closeModal('car-catalog')">
+         ×
+        </span>
+        <h2 class="modal-title">
+         Catálogo de Autos - GEO LIFE RP
+        </h2>
+        <div class="vehicle-grid">
+         <div class="vehicle-card">
+          <img alt="Infernus Car" class="vehicle-image" src="https://images.unsplash.com/photo-1583121274602-3e28244a3608"/>
+          <div class="vehicle-title">
+           Infernus
+          </div>
+          <div class="vehicle-description">
+           Un deportivo de alta velocidad, ideal para carreras urbanas en Los Santos.
+          </div>
+          <div class="vehicle-price">
+           GTA$1,200,000
+          </div>
+          <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+           COMPRAR
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Deportivo" class="vehicle-image" src="imagenes/autos/auto7.png"/>
+       <div class="vehicle-title">
+        Bullet Sport
+       </div>
+       <div class="vehicle-description">
+        Un deportivo rápido con gran aceleración.
+       </div>
+       <div class="vehicle-price">
+        $19.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Coupé" class="vehicle-image" src="imagenes/autos/auto8.png"/>
+       <div class="vehicle-title">
+        - Sentinel GT4 DTM !
+       </div>
+       <div class="vehicle-description">
+        Coupé compacto con estilo agresivo.
+       </div>
+       <div class="vehicle-price">
+        $13.49
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Clásico" class="vehicle-image" src="imagenes/autos/auto9.png"/>
+       <div class="vehicle-title">
+        - Bmw M4 Beast Edition Customs Props [Animated Lights] !
+       </div>
+       <div class="vehicle-description">
+        Auto clásico para los amantes del estilo retro.
+       </div>
+       <div class="vehicle-price">
+        $14.49
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="SUV" class="vehicle-image" src="imagenes/autos/auto11.png"/>
+       <div class="vehicle-title">
+        - Benefactor P900 Mansory !
+       </div>
+       <div class="vehicle-description">
+        Benefactor P900 Mansory!
+Lujo extremo, rendimiento sin límites. El Benefactor P900 Mansory! es la cúspide de la personalización
+       </div>
+       <div class="vehicle-price">
+        $38.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Deportivo" class="vehicle-image" src="imagenes/autos/auto12.png"/>
+       <div class="vehicle-title">
+        - Mansory Audi RSQ8 Evo !
+       </div>
+       <div class="vehicle-description">
+        La elegancia agresiva,diseño audaz, rendimiento brutal. Exclusividad que impacta.
+       </div>
+       <div class="vehicle-price">
+        $36.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto13.png"/>
+       <div class="vehicle-title">
+        - Ferrari SF90 Keyvany !
+       </div>
+       <div class="vehicle-description">
+        Exclusividad sin límites. El Ferrari SF90 Keyvany es la cúspide del rendimiento y la personalización
+       </div>
+       <div class="vehicle-price">
+        $37.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Camioneta" class="vehicle-image" src="imagenes/autos/auto14.png"/>
+       <div class="vehicle-title">
+        - Ferrari SF90 Venuum VX !
+       </div>
+       <div class="vehicle-description">
+        La Furia Desatada. El Ferrari SF90 Venuum VX! eleva el superdeportivo híbrido a un nuevo nivel de agresividad y exclusividad.
+       </div>
+       <div class="vehicle-price">
+        $40.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Convertible" class="vehicle-image" src="imagenes/autos/auto15.png"/>
+       <div class="vehicle-title">
+        - Porsche 911 GT3 R 2022  !
+       </div>
+       <div class="vehicle-description">
+        El Porsche 911 GT3 R 2022 es la máxima expresión de rendimiento en competición. 
+       </div>
+       <div class="vehicle-price">
+        $45.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Deportivo" class="vehicle-image" src="imagenes/autos/auto16.png"/>
+       <div class="vehicle-title">
+        - Acura DC8TEGGY  !
+       </div>
+       <div class="vehicle-description">
+        El Acura DC8TEGGY! combina la agilidad legendaria con una personalidad única. 
+       </div>
+       <div class="vehicle-price">
+        $30.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Sedán" class="vehicle-image" src="imagenes/autos/auto17.png"/>
+       <div class="vehicle-title">
+        - Corvette SEE6 ZoSIXX Widebody !
+       </div>
+       <div class="vehicle-description">
+        Un icono americano, redefinido. El Corvette C6 Z06 Widebody! amplifica la agresividad y el rendimiento legendario.
+       </div>
+       <div class="vehicle-price">
+        $32.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Clásico" class="vehicle-image" src="imagenes/autos/auto18.png"/>
+       <div class="vehicle-title">
+        - Benefactor SL63 
+       </div>
+       <div class="vehicle-description">
+        Elegancia y potencia en cada curva. El Benefactor SL63! es el epítome del lujo y el rendimiento.
+       </div>
+       <div class="vehicle-price">
+        $37.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="SUV" class="vehicle-image" src="imagenes/autos/auto19.png"/>
+       <div class="vehicle-title">
+        - Benefactor RS !
+       </div>
+       <div class="vehicle-description">
+        El Benefactor RS fusiona elegancia y prestaciones de élite. 
+       </div>
+       <div class="vehicle-price">
+        $40.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto20.png"/>
+       <div class="vehicle-title">
+        - 1956 Ford F100 HUNNIT DRIFT BUILD !
+       </div>
+       <div class="vehicle-description">
+        La leyenda del drift. Clásico F-100 reinventado para quemar neumáticos y dominar cada derrape. Estilo retro, potencia moderna.
+       </div>
+       <div class="vehicle-price">
+        $29.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto21.png"/>
+       <div class="vehicle-title">
+        - BF Weevil F1 !
+       </div>
+       <div class="vehicle-description">
+       El icónico compacto, reinventado para la pista. El BF Weevil F1! fusiona la nostalgia clásica con la velocidad de la Fórmula 1.
+       </div>
+       <div class="vehicle-price">
+        $17.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto22.png"/>
+       <div class="vehicle-title">
+        - Custom Caracara R !
+       </div>
+       <div class="vehicle-description">
+        La supremacía todoterreno. Una bestia diseñada para dominar, combinando lujo robusto con una capacidad imparable fuera del asfalto.
+       </div>
+       <div class="vehicle-price">
+        $17.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <!-- Auto 4 - Video -->
+      <div class="vehicle-card">
+       <video autoplay="" class="vehicle-media" loop="" muted="" playsinline="">
+        <source src="videos/auto10.mp4" type="video/mp4"/>
+        Tu navegador no soporta el video.
+       </video>
+       <div class="vehicle-title">
+        - Ubermacht S790 RR !
+       </div>
+       <div class="vehicle-description">
+        La excelencia alemana en su máxima expresión. Un superdeportivo de lujo diseñado para la velocidad pura y el control absoluto
+       </div>
+       <div class="vehicle-price">
+        $41.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto23.png"/>
+       <div class="vehicle-title">
+        - Subaru 22B K.S!
+       </div>
+       <div class="vehicle-description">
+        Un ícono de rally, el Subaru 22B K.S! combina la herencia de carreras con un diseño agresivo y un rendimiento excepcional.
+       </div>
+       <div class="vehicle-price">
+        $37.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto24.png"/>
+       <div class="vehicle-title">
+        - SUBARU WRX STI S209!
+       </div>
+       <div class="vehicle-description">
+        Nacido para el rendimiento puro, combina una potencia brutal, un manejo preciso y una exclusividad inigualable para el verdadero entusiasta.
+       </div>
+       <div class="vehicle-price">
+        $35.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto25.png"/>
+       <div class="vehicle-title">
+        - Subaru BRZ Pandem Rocket Bunny Cherry Blossom [Only Sell]!
+       </div>
+       <div class="vehicle-description">
+        Arte sobre ruedas. El Subaru BRZ Pandem Rocket Bunny Cherry Blossom es una pieza única de estilo agresivo y belleza floral. Exclusivo y cautivador. Solo para venta.
+       </div>
+       <div class="vehicle-price">
+        $17.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <!-- Auto 4 - Video -->
+      <div class="vehicle-card">
+       <video autoplay="" class="vehicle-media" loop="" muted="" playsinline="">
+        <source src="videos/auto11.mp4" type="video/mp4"/>
+        Tu navegador no soporta el video.
+       </video>
+       <div class="vehicle-title">
+        - Cafe Hello Kitty Bunny [Dinamic Lights]!
+       </div>
+       <div class="vehicle-description">
+        Magia iluminada. Un café donde Hello Kitty y conejitos se encuentran con luces dinámicas. Dulzura y encanto en cada rincón.
+       </div>
+       <div class="vehicle-price">
+        $60.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto26.png"/>
+       <div class="vehicle-title">
+        - Nissan R34 Hardcore Edition!
+       </div>
+       <div class="vehicle-description">
+        Un icono reinventado con potencia bruta y una estética agresiva para los puristas del rendimiento
+       </div>
+       <div class="vehicle-price">
+        $35.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto28.png"/>
+       <div class="vehicle-title">
+        - BAPE Nissan GTR R35 Nismo [Dinamic Lights]!
+       </div>
+       <div class="vehicle-description">
+        Un GT-R R35 exclusivo con diseño A Bathing Ape, más de 90 piezas de tuning y luces dinámicas.
+       </div>
+       <div class="vehicle-price">
+        $35.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto29.png"/>
+       <div class="vehicle-title">
+        - Jeep Track Hawk Elemento!
+       </div>
+       <div class="vehicle-description">
+        La bestia de alto rendimiento. Potencia brutal y estilo único para dominar cualquier terreno.
+       </div>
+       <div class="vehicle-price">
+        $35.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto30.png"/>
+       <div class="vehicle-title">
+        - Ferrari Purosangue Keyvany!
+       </div>
+       <div class="vehicle-description">
+        Lujo SUV redefinido. Fusión de exclusividad Ferrari y audacia Keyvany. Rendimiento brutal, estilo sin igual
+       </div>
+       <div class="vehicle-price">
+        $40.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto31.png"/>
+       <div class="vehicle-title">
+        - Ferrari Purosangue Beast!
+       </div>
+       <div class="vehicle-description">
+        El Purosangue desatado. Lujo SUV con potencia extrema y una presencia inigualable.
+       </div>
+       <div class="vehicle-price">
+        $45.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/trufalo.webp"/>
+       <div class="vehicle-title">
+        - Truffade Nero CTX!
+       </div>
+       <div class="vehicle-description">
+        Potencia y sofisticación en su máxima expresión, diseñado para dominar cada carretera con elegancia.
+       </div>
+       <div class="vehicle-price">
+        $25.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto32.png"/>
+       <div class="vehicle-title">
+        - Mclaren W1 Venuum!
+       </div>
+       <div class="vehicle-description">
+        Muscle car con motor turbo y diseño agresivo.
+       </div>
+       <div class="vehicle-price">
+        $17.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto33.png"/>
+       <div class="vehicle-title">
+        - BULLET PROOF SUV XR!
+       </div>
+       <div class="vehicle-description">
+        Muscle car con motor turbo y diseño agresivo.
+       </div>
+       <div class="vehicle-price">
+        $17.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto34.png"/>
+       <div class="vehicle-title">
+        - BULLET PROOF SUV XR!
+       </div>
+       <div class="vehicle-description">
+        Muscle car con motor turbo y diseño agresivo.
+       </div>
+       <div class="vehicle-price">
+        $17.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto35.png"/>
+       <div class="vehicle-title">
+        - BULLET PROOF SUV XR!
+       </div>
+       <div class="vehicle-description">
+        Muscle car con motor turbo y diseño agresivo.
+       </div>
+       <div class="vehicle-price">
+        $17.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto36.png"/>
+       <div class="vehicle-title">
+        - Mercedes AMG One Hycade!
+       </div>
+       <div class="vehicle-description">
+        Muscle car con motor turbo y diseño agresivo.
+       </div>
+       <div class="vehicle-price">
+        $17.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto37.png"/>
+       <div class="vehicle-title">
+        - - McLaren 750S 2023!
+       </div>
+       <div class="vehicle-description">
+        Muscle car con motor turbo y diseño agresivo.
+       </div>
+       <div class="vehicle-price">
+        $17.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto38.png"/>
+       <div class="vehicle-title">
+        - McLaren 765LT Abflug Twin Turbo!
+       </div>
+       <div class="vehicle-description">
+        Muscle car con motor turbo y diseño agresivo.
+       </div>
+       <div class="vehicle-price">
+        $17.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto39.png"/>
+       <div class="vehicle-title">
+        - Lamborghini Aventador LP700 XK!
+       </div>
+       <div class="vehicle-description">
+        Muscle car con motor turbo y diseño agresivo.
+       </div>
+       <div class="vehicle-price">
+        $17.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto40.png"/>
+       <div class="vehicle-title">
+        - Vapid Caracara CTX!
+       </div>
+       <div class="vehicle-description">
+        Muscle car con motor turbo y diseño agresivo.
+       </div>
+       <div class="vehicle-price">
+        $17.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto41.png"/>
+       <div class="vehicle-title">
+        - Porsche 935 Bisimoto K3V 1984!
+       </div>
+       <div class="vehicle-description">
+        Muscle car con motor turbo y diseño agresivo.
+       </div>
+       <div class="vehicle-price">
+        $17.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto42.png"/>
+       <div class="vehicle-title">
+        - GMC Denali Widebody!
+       </div>
+       <div class="vehicle-description">
+        Muscle car con motor turbo y diseño agresivo.
+       </div>
+       <div class="vehicle-price">
+        $17.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto43.png"/>
+       <div class="vehicle-title">
+        - Chevrolet TorvetteChevrolet Torvette!
+       </div>
+       <div class="vehicle-description">
+        Muscle car con motor turbo y diseño agresivo.
+       </div>
+       <div class="vehicle-price">
+        $17.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto44.png"/>
+       <div class="vehicle-title">
+        - Chevrolet TorvetteChevrolet Torvette!
+       </div>
+       <div class="vehicle-description">
+        Muscle car con motor turbo y diseño agresivo.
+       </div>
+       <div class="vehicle-price">
+        $17.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto45.png"/>
+       <div class="vehicle-title">
+        - Lamborghini Aventador SVJ Sillouette!
+       </div>
+       <div class="vehicle-description">
+        Muscle car con motor turbo y diseño agresivo.
+       </div>
+       <div class="vehicle-price">
+        $17.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto46.png"/>
+       <div class="vehicle-title">
+        - Mclaren 720s [Tuning] !
+       </div>
+       <div class="vehicle-description">
+        Muscle car con motor turbo y diseño agresivo.
+       </div>
+       <div class="vehicle-price">
+        $17.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto47.png"/>
+       <div class="vehicle-title">
+        - Zenvo TSR-GT 2023 !
+       </div>
+       <div class="vehicle-description">
+        Muscle car con motor turbo y diseño agresivo.
+       </div>
+       <div class="vehicle-price">
+        $17.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto48.png"/>
+       <div class="vehicle-title">
+        - BMW M2 Widebody Custom !
+       </div>
+       <div class="vehicle-description">
+        Muscle car con motor turbo y diseño agresivo.
+       </div>
+       <div class="vehicle-price">
+        $17.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto49.png"/>
+       <div class="vehicle-title">
+        - Cadillac Escalade IQ 2025 !
+       </div>
+       <div class="vehicle-description">
+        Muscle car con motor turbo y diseño agresivo.
+       </div>
+       <div class="vehicle-price">
+        $17.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto50.png"/>
+       <div class="vehicle-title">
+        - 2020 Dodge Challenger Widebody !
+       </div>
+       <div class="vehicle-description">
+        Muscle car con motor turbo y diseño agresivo.
+       </div>
+       <div class="vehicle-price">
+        $17.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto51.png"/>
+       <div class="vehicle-title">
+        - 2022 Dodge Charger SRT Hellcat !
+       </div>
+       <div class="vehicle-description">
+        Muscle car con motor turbo y diseño agresivo.
+       </div>
+       <div class="vehicle-price">
+        $17.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto52.png"/>
+       <div class="vehicle-title">
+        - BMW X5M 4x4 - CUSTOMS BANNER MAFIA !
+       </div>
+       <div class="vehicle-description">
+        Muscle car con motor turbo y diseño agresivo.
+       </div>
+       <div class="vehicle-price">
+        $17.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Muscle Car" class="vehicle-image" src="imagenes/autos/auto54.png"/>
+       <div class="vehicle-title">
+        - Dodge Ram TRX Hellram !
+       </div>
+       <div class="vehicle-description">
+        Muscle car con motor turbo y diseño agresivo.
+       </div>
+       <div class="vehicle-price">
+        $17.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+     </div>
+    </div>
+   </div>
+   <!-- Motorcycle Catalog Modal -->
+   <div class="modal" id="motorcycle-catalog">
+    <div class="modal-content">
+     <span class="modal-close" onclick="closeModal('motorcycle-catalog')">
+      ×
+     </span>
+     <h2 class="modal-title">
+      Catálogo de Motos - GEO LIFE RP
+     </h2>
+     <div class="vehicle-grid">
+      <div class="vehicle-card">
+       <img alt="Sports Bike" class="vehicle-image" src="imagenes/motos/moto1.png"/>
+       <div class="vehicle-title">
+        - Kawasaki H2R Valorant:Reyna !
+       </div>
+       <div class="vehicle-description">
+        Una moto deportiva para acrobacias y carreras rápidas.
+       </div>
+       <div class="vehicle-price">
+        $9.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Cruiser" class="vehicle-image" src="imagenes/motos/moto2.png"/>
+       <div class="vehicle-title">
+        BMW S1000RR:
+       </div>
+       <div class="vehicle-description">
+        Un cruiser clásico, ideal para roles de motorista rebelde.
+       </div>
+       <div class="vehicle-price">
+        $8.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Dirt Bike" class="vehicle-image" src="imagenes/motos/moto3.png"/>
+       <div class="vehicle-title">
+        Sugar Reaper:
+       </div>
+       <div class="vehicle-description">
+        Una moto todoterreno para aventuras fuera de la ciudad.
+       </div>
+       <div class="vehicle-price">
+        $23.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Chopper" class="vehicle-image" src="imagenes/motos/moto4.png"/>
+       <div class="vehicle-title">
+        Honda Africa Twin 1100
+       </div>
+       <div class="vehicle-description">
+        Un chopper personalizado para un estilo único en Los Santos.
+       </div>
+       <div class="vehicle-price">
+        $21.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Chopper" class="vehicle-image" src="imagenes/motos/moto5.png"/>
+       <div class="vehicle-title">
+        Chopper custom
+       </div>
+       <div class="vehicle-description">
+        Un chopper personalizado para un estilo único en Los Santos.
+       </div>
+       <div class="vehicle-price">
+        $21.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Chopper" class="vehicle-image" src="imagenes/motos/moto6.png"/>
+       <div class="vehicle-title">
+        Harley-Davidson V-Rod.
+       </div>
+       <div class="vehicle-description">
+        Un chopper personalizado para un estilo único en Los Santos.
+       </div>
+       <div class="vehicle-price">
+        $23.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Chopper" class="vehicle-image" src="imagenes/motos/moto7.png"/>
+       <div class="vehicle-title">
+        Yamaha YZF-R1
+       </div>
+       <div class="vehicle-description">
+        Un chopper personalizado para un estilo único en Los Santos.
+       </div>
+       <div class="vehicle-price">
+        $21.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Chopper" class="vehicle-image" src="imagenes/motos/moto8.png"/>
+       <div class="vehicle-title">
+        Kawasaki Ninja ZX-25R
+       </div>
+       <div class="vehicle-description">
+        Un chopper personalizado para un estilo único en Los Santos.
+       </div>
+       <div class="vehicle-price">
+        $22.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Chopper" class="vehicle-image" src="imagenes/motos/moto9.png"/>
+       <div class="vehicle-title">
+         Suzuki Hayabusa
+       </div>
+       <div class="vehicle-description">
+        Un chopper personalizado para un estilo único en Los Santos.
+       </div>
+       <div class="vehicle-price">
+        $19.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Chopper" class="vehicle-image" src="imagenes/motos/moto10.png"/>
+       <div class="vehicle-title">
+        Suzuki Hayabusa23
+       </div>
+       <div class="vehicle-description">
+        Un chopper personalizado para un estilo único en Los Santos.
+       </div>
+       <div class="vehicle-price">
+        $21.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Chopper" class="vehicle-image" src="imagenes/motos/moto11.png"/>
+       <div class="vehicle-title">
+        BMW R 1200 GS
+       </div>
+       <div class="vehicle-description">
+        Un chopper personalizado para un estilo único en Los Santos.
+       </div>
+       <div class="vehicle-price">
+        $27.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Chopper" class="vehicle-image" src="imagenes/motos/moto12.png"/>
+       <div class="vehicle-title">
+        Honda CBR650R
+       </div>
+       <div class="vehicle-description">
+        Un chopper personalizado para un estilo único en Los Santos.
+       </div>
+       <div class="vehicle-price">
+        $21.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Chopper" class="vehicle-image" src="imagenes/motos/moto13.png"/>
+       <div class="vehicle-title">
+        Thanatos
+       </div>
+       <div class="vehicle-description">
+        Un chopper personalizado para un estilo único en Los Santos.
+       </div>
+       <div class="vehicle-price">
+        $25.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Chopper" class="vehicle-image" src="imagenes/motos/moto14.png"/>
+       <div class="vehicle-title">
+        Ducati Desmosedici
+       </div>
+       <div class="vehicle-description">
+        Un chopper personalizado para un estilo único en Los Santos.
+       </div>
+       <div class="vehicle-price">
+        $21.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Chopper" class="vehicle-image" src="imagenes/motos/moto15.png"/>
+       <div class="vehicle-title">
+        Hayabusa 2022
+       </div>
+       <div class="vehicle-description">
+        Un chopper personalizado para un estilo único en Los Santos.
+       </div>
+       <div class="vehicle-price">
+        $21.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Chopper" class="vehicle-image" src="imagenes/motos/moto16.png"/>
+       <div class="vehicle-title">
+        Pegassi Bati 801,
+       </div>
+       <div class="vehicle-description">
+        Un chopper personalizado para un estilo único en Los Santos.
+       </div>
+       <div class="vehicle-price">
+        $19.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Chopper" class="vehicle-image" src="imagenes/motos/moto17.png"/>
+       <div class="vehicle-title">
+        Silver Bullet
+       </div>
+       <div class="vehicle-description">
+        Un chopper personalizado para un estilo único en Los Santos.
+       </div>
+       <div class="vehicle-price">
+        $21.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Chopper" class="vehicle-image" src="imagenes/motos/moto18.png"/>
+       <div class="vehicle-title">
+        Honda CBR1000RR Fireblade
+       </div>
+       <div class="vehicle-description">
+        Un chopper personalizado para un estilo único en Los Santos.
+       </div>
+       <div class="vehicle-price">
+        $21.99
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+     </div>
+    </div>
+   </div>
+   <!-- Peds Catalog Modal -->
+   <div class="modal" id="peds-catalog">
+    <div class="modal-content">
+     <span class="modal-close" onclick="closeModal('peds-catalog')">
+      ×
+     </span>
+     <h2 class="modal-title">
+      Catálogo de Peds Exclusivos - GEO LIFE RP
+     </h2>
+     <div class="vehicle-grid">
+      <div class="vehicle-card">
+       <img alt="Capo de la Mafia" class="vehicle-image" src="ruta/a/mafia.jpg"/>
+       <div class="vehicle-title">
+        Capo de la Mafia
+       </div>
+       <div class="vehicle-description">
+        Personaje con traje elegante y accesorios exclusivos, perfecto para liderar una mafia.
+       </div>
+       <div class="vehicle-price">
+        GTA$500,000
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Agente Infiltrado" class="vehicle-image" src="ruta/a/agente.jpg"/>
+       <div class="vehicle-title">
+        Agente Infiltrado
+       </div>
+       <div class="vehicle-description">
+        Skin táctica para roles de espionaje o operaciones encubiertas en Los Santos.
+       </div>
+       <div class="vehicle-price">
+        GTA$450,000
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Magnate de Vinewood" class="vehicle-image" src="ruta/a/magnate.jpg"/>
+       <div class="vehicle-title">
+        Magnate de Vinewood
+       </div>
+       <div class="vehicle-description">
+        Personaje con atuendo de lujo, ideal para roles de empresario o celebridad.
+       </div>
+       <div class="vehicle-price">
+        GTA$600,000
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Mercenario Urbano" class="vehicle-image" src="ruta/a/mercenario.jpg"/>
+       <div class="vehicle-title">
+        Mercenario Urbano
+       </div>
+       <div class="vehicle-description">
+        Skin robusta con equipo militar, diseñada para roles de acción intensa.
+       </div>
+       <div class="vehicle-price">
+        GTA$400,000
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+     </div>
+    </div>
+   </div>
+   <!-- Mansions Catalog Modal -->
+   <div class="modal" id="mansions-catalog">
+    <div class="modal-content">
+     <span class="modal-close" onclick="closeModal('mansions-catalog')">
+      ×
+     </span>
+     <h2 class="modal-title">
+      Catálogo de Mansiones - GEO LIFE RP
+     </h2>
+     <div class="vehicle-grid">
+      <div class="vehicle-card">
+       <img alt="Mansión Vinewood Hills" class="vehicle-image" src="imagenes/mansiones/mansion1.png"/>
+       <div class="vehicle-title">
+        - Ilha Island | MAFIA RESORT !
+       </div>
+       <div class="vehicle-description">
+        Propiedad de lujo con vistas panorámicas, piscina y garaje para 5 vehículos.
+       </div>
+       <div class="vehicle-price">
+        GTA$5,000,000
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Mansión Rockford Hills" class="vehicle-image" src="imagenes/mansiones/mansion2.png"/>
+       <div class="vehicle-title">
+        - Vinewood Rooftop !
+       </div>
+       <div class="vehicle-description">
+        Elegante mansión con sala de cine privada y seguridad avanzada.
+       </div>
+       <div class="vehicle-price">
+        GTA$4,200,000
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Mansión Eclipse Towers" class="vehicle-image" src="imagenes/mansiones/mansion3.png"/>
+       <div class="vehicle-title">
+        - Vinewood Hills Mansion 3 !
+       </div>
+       <div class="vehicle-description">
+        Ático moderno con vistas al centro de Los Santos y acceso exclusivo.
+       </div>
+       <div class="vehicle-price">
+        GTA$3,800,000
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Mansión Richman Estate" class="vehicle-image" src="imagenes/mansiones/mansion4.png"/>
+       <div class="vehicle-title">
+        - TREE HOUSE | MNO !
+       </div>
+       <div class="vehicle-description">
+        Residencia opulenta con jardines extensos y garaje para 8 vehículos.
+       </div>
+       <div class="vehicle-price">
+        GTA$6,000,000
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Mansión Richman Estate" class="vehicle-image" src="imagenes/mansiones/mansion5.png"/>
+       <div class="vehicle-title">
+        - TREE HOUSE | MNO !
+       </div>
+       <div class="vehicle-description">
+        Residencia opulenta con jardines extensos y garaje para 8 vehículos.
+       </div>
+       <div class="vehicle-price">
+        GTA$6,000,000
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Mansión Richman Estate" class="vehicle-image" src="imagenes/mansiones/mansion6.png"/>
+       <div class="vehicle-title">
+        - Beach Mansion 4 !
+       </div>
+       <div class="vehicle-description">
+        Residencia opulenta con jardines extensos y garaje para 8 vehículos.
+       </div>
+       <div class="vehicle-price">
+        GTA$6,000,000
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Mansión Richman Estate" class="vehicle-image" src="imagenes/mansiones/mansion7.png"/>
+       <div class="vehicle-title">
+        - CASA OBSERVATIO - Richman Mansion !
+       </div>
+       <div class="vehicle-description">
+        Residencia opulenta con jardines extensos y garaje para 8 vehículos.
+       </div>
+       <div class="vehicle-price">
+        GTA$6,000,000
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Mansión Richman Estate" class="vehicle-image" src="imagenes/mansiones/mansion8.png"/>
+       <div class="vehicle-title">
+        - CASA OBSERVATIO - Richman Mansion !
+       </div>
+       <div class="vehicle-description">
+        Residencia opulenta con jardines extensos y garaje para 8 vehículos.
+       </div>
+       <div class="vehicle-price">
+        GTA$6,000,000
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Mansión Richman Estate" class="vehicle-image" src="imagenes/mansiones/mansion9.png"/>
+       <div class="vehicle-title">
+        - Mugu Lagoon Big House !
+       </div>
+       <div class="vehicle-description">
+        Residencia opulenta con jardines extensos y garaje para 8 vehículos.
+       </div>
+       <div class="vehicle-price">
+        GTA$6,000,000
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Mansión Richman Estate" class="vehicle-image" src="imagenes/mansiones/mansion10.png"/>
+       <div class="vehicle-title">
+        - Paleto Bay Mansion !
+       </div>
+       <div class="vehicle-description">
+        Residencia opulenta con jardines extensos y garaje para 8 vehículos.
+       </div>
+       <div class="vehicle-price">
+        GTA$6,000,000
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Mansión Richman Estate" class="vehicle-image" src="imagenes/mansiones/mansion11.png"/>
+       <div class="vehicle-title">
+        - Paleto Bay Mansion !
+       </div>
+       <div class="vehicle-description">
+        Residencia opulenta con jardines extensos y garaje para 8 vehículos.
+       </div>
+       <div class="vehicle-price">
+        GTA$6,000,000
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Mansión Richman Estate" class="vehicle-image" src="imagenes/mansiones/mansion12.png"/>
+       <div class="vehicle-title">
+        - Villa 716 718   !
+       </div>
+       <div class="vehicle-description">
+        Residencia opulenta con jardines extensos y garaje para 8 vehículos.
+       </div>
+       <div class="vehicle-price">
+        GTA$6,000,000
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Mansión Richman Estate" class="vehicle-image" src="imagenes/mansiones/mansion13.png"/>
+       <div class="vehicle-title">
+        -  Wild House 2  !
+       </div>
+       <div class="vehicle-description">
+        Residencia opulenta con jardines extensos y garaje para 8 vehículos.
+       </div>
+       <div class="vehicle-price">
+        GTA$6,000,000
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Mansión Richman Estate" class="vehicle-image" src="imagenes/mansiones/mansion14.png"/>
+       <div class="vehicle-title">
+        -  Sunrise House !
+       </div>
+       <div class="vehicle-description">
+        Residencia opulenta con jardines extensos y garaje para 8 vehículos.
+       </div>
+       <div class="vehicle-price">
+        GTA$6,000,000
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Mansión Richman Estate" class="vehicle-image" src="imagenes/mansiones/mansion15.png"/>
+       <div class="vehicle-title">
+        - Rockford Hills House 02 !
+       </div>
+       <div class="vehicle-description">
+        Residencia opulenta con jardines extensos y garaje para 8 vehículos.
+       </div>
+       <div class="vehicle-price">
+        GTA$6,000,000
+       </div>
+       <a class="vehicle-button" href="https://discord.gg/v8xFCMWRBY">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Mansión Richman Estate" class="vehicle-image" src="imagenes/mansiones/mansion15.png"/>
+       <div class="vehicle-title">
+        - Rockford Hills House 02 !
+       </div>
+       <div class="vehicle-description">
+        Residencia opulenta con jardines extensos y garaje para 8 vehículos.
+       </div>
+       <div class="vehicle-price">
+        GTA$6,000,000
+       </div>
+       <a class="vehicle-button" href="https://discord.com/invite/geolife">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Mansión Richman Estate" class="vehicle-image" src="imagenes/mansiones/mansion16.png"/>
+       <div class="vehicle-title">
+        - - Michael BlackMode House !
+       </div>
+       <div class="vehicle-description">
+        Residencia opulenta con jardines extensos y garaje para 8 vehículos.
+       </div>
+       <div class="vehicle-price">
+        GTA$6,000,000
+       </div>
+       <a class="vehicle-button" href="https://discord.com/invite/geolife">
+        COMPRAR
+       </a>
+      </div>
+      <div class="vehicle-card">
+       <img alt="Mansión Richman Estate" class="vehicle-image" src="imagenes/mansiones/mansion18.png"/>
+       <div class="vehicle-title">
+        - MEGA MANSION VINEWOOD HILLS !
+       </div>
+       <div class="vehicle-description">
+        Residencia opulenta con jardines extensos y garaje para 8 vehículos.
+       </div>
+       <div class="vehicle-price">
+        GTA$6,000,000
+       </div>
+       <a class="vehicle-button" href="https://discord.com/invite/geolife">
+        COMPRAR
+       </a>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <footer>
+   GEO LIFE RP no está afiliado ni respaldado por Rockstar North, Take-Two Interactive, FiveM u otros titulares de derechos. Todas las marcas comerciales utilizadas pertenecen a sus respectivos propietarios. GEO LIFE RP se reserva todos los derechos sobre las imágenes de propiedad legítima y otro contenido visual proporcionado en GEO LIFE RP. © 2025 - Todos los derechos reservados.
+  </footer>
+  <script>
+   var gk_isXlsx = false;
+    var gk_xlsxFileLookup = {};
+    var gk_fileData = {};
+    function filledCell(cell) {
+      return cell !== '' && cell != null;
+    }
+    function loadFileData(filename) {
+      if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+        try {
+          var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+          var firstSheetName = workbook.SheetNames[0];
+          var worksheet = workbook.Sheets[firstSheetName];
+
+          // Convert sheet to JSON to filter blank rows
+          var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+          // Filter out blank rows (rows where all cells are empty, null, or undefined)
+          var filteredData = jsonData.filter(row => row.some(filledCell));
+
+          // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+          var headerRowIndex = filteredData.findIndex((row, index) =>
+            row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+          );
+          // Fallback
+          if (headerRowIndex === -1 || headerRowIndex > 25) {
+            headerRowIndex = 0;
+          }
+
+          // Convert filtered JSON back to CSV
+          var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+          csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+          return csv;
+        } catch (e) {
+          console.error(e);
+          return "";
+        }
+      }
+      return gk_fileData[filename] || "";
+    }
+
+    function toggleCategory(categoryId) {
+      const category = document.getElementById(categoryId);
+      const title = category.previousElementSibling;
+      if (category.classList.contains('hidden')) {
+        category.classList.remove('hidden');
+        title.classList.add('active');
+      } else {
+        category.classList.add('hidden');
+        title.classList.remove('active');
+      }
+    }
+
+    function openModal(modalId) {
+      const modal = document.getElementById(modalId);
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      modal.classList.remove('show');
+      document.body.style.overflow = 'auto';
+    }
+  </script>
+ </body>
+</html>
+<!-- Catálogo de Blindados Modal -->
+<div class="modal" id="armored-catalog">
+  <div class="modal-content">
+    <span class="modal-close" onclick="closeModal('armored-catalog')">×</span>
+    <h2 class="modal-title">Catálogo de Blindados - GEO LIFE RP</h2>
+    <div class="vehicle-grid">
+      <div class="vehicle-card">
+        <img alt="Kuruma Blindado" class="vehicle-image" src="imagenes/blindados/blindado1.png"/>
+        <div class="vehicle-title">Kuruma Blindado</div>
+        <div class="vehicle-description">El clásico para misiones seguras. Protección y velocidad en un solo paquete.</div>
+        <div class="vehicle-price">$60</div>
+        <a class="vehicle-button" href="https://discord.com/invite/geolife">COMPRAR</a>
+      </div>
+      <div class="vehicle-card">
+        <img alt="Insurgent" class="vehicle-image" src="imagenes/blindados/blindado2.png"/>
+        <div class="vehicle-title">Insurgent</div>
+        <div class="vehicle-description">Blindaje extremo y capacidad todoterreno. Perfecto para escoltas y operaciones especiales.</div>
+        <div class="vehicle-price">$60</div>
+        <a class="vehicle-button" href="https://discord.com/invite/geolife">COMPRAR</a>
+      </div>
+      <div class="vehicle-card">
+        <img alt="Nightshark" class="vehicle-image" src="imagenes/blindados/blindado3.png"/>
+        <div class="vehicle-title">Nightshark</div>
+        <div class="vehicle-description">Potencia y protección avanzada. Ideal para transporte seguro en zonas peligrosas.</div>
+        <div class="vehicle-price">$59.99</div>
+        <a class="vehicle-button" href="https://discord.com/invite/geolife">COMPRAR</a>
+      </div>
+       <div class="vehicle-card">
+        <img alt="Nightshark" class="vehicle-image" src="imagenes/blindados/blindado4.png"/>
+        <div class="vehicle-title">Nightshark</div>
+        <div class="vehicle-description">Potencia y protección avanzada. Ideal para transporte seguro en zonas peligrosas.</div>
+        <div class="vehicle-price">$59.99</div>
+        <a class="vehicle-button" href="https://discord.com/invite/geolife">COMPRAR</a>
+      </div>
+       <div class="vehicle-card">
+        <img alt="Nightshark" class="vehicle-image" src="imagenes/blindados/blinado5.png"/>
+        <div class="vehicle-title">Nightshark</div>
+        <div class="vehicle-description">Potencia y protección avanzada. Ideal para transporte seguro en zonas peligrosas.</div>
+        <div class="vehicle-price">$59.99</div>
+        <a class="vehicle-button" href="">COMPRAR</a>
+      </div>
+       <div class="vehicle-card">
+        <img alt="Nightshark" class="vehicle-image" src="imagenes/blindados/blindado6.png"/>
+        <div class="vehicle-title">Nightshark</div>
+        <div class="vehicle-description">Potencia y protección avanzada. Ideal para transporte seguro en zonas peligrosas.</div>
+        <div class="vehicle-price">$59.99</div>
+        <a class="vehicle-button" href="https://discord.com/invite/geolife">COMPRAR</a>
+      </div>
+
+       <div class="vehicle-card">
+        <img alt="Nightshark" class="vehicle-image" src="imagenes/blindados/blindado7.png"/>
+        <div class="vehicle-title">Nightshark</div>
+        <div class="vehicle-description">Potencia y protección avanzada. Ideal para transporte seguro en zonas peligrosas.</div>
+        <div class="vehicle-price">$59.99</div>
+        <a class="vehicle-button" href="https://discord.com/invite/geolife">COMPRAR</a>
+      </div>
+     <div class="vehicle-card">
+        <img alt="Nightshark" class="vehicle-image" src="imagenes/blindados/blinado8.png"/>
+        <div class="vehicle-title">Nightshark</div>
+        <div class="vehicle-description">Potencia y protección avanzada. Ideal para transporte seguro en zonas peligrosas.</div>
+        <div class="vehicle-price">$59.99</div>
+        <a class="vehicle-button" href="https://discord.com/invite/geolife">COMPRAR</a>
+      </div>
+       <div class="vehicle-card">
+        <img alt="Nightshark" class="vehicle-image" src="imagenes/blindados/blindado9.jpg"/>
+        <div class="vehicle-title">Nightshark</div>
+        <div class="vehicle-description">Potencia y protección avanzada. Ideal para transporte seguro en zonas peligrosas.</div>
+        <div class="vehicle-price">$59.99</div>
+        <a class="vehicle-button" href="https://discord.com/invite/geolife">COMPRAR</a>
+      </div>
+    
+    
+    
+    
+    
+    </div>
+  </div>
+</div>
+<script>
+  // Agrega la sección de "Blindados" en el apartado de vehículos
+  document.addEventListener('DOMContentLoaded', function () {
+    // Busca la categoría de vehículos
+    const storeCategories = document.querySelectorAll('.store-category');
+    let vehiclesCategory = null;
+    storeCategories.forEach(cat => {
+      const title = cat.querySelector('.category-title');
+      if (title && title.textContent.includes('VEHÍCULOS')) {
+        vehiclesCategory = cat;
+      }
+    });
+
+    if (vehiclesCategory) {
+      // Crea la nueva tarjeta de Blindados
+      const blindadosDiv = document.createElement('div'); 
+      blindadosDiv.className = 'store-item';
+      blindadosDiv.innerHTML = `
+        <i class="fas fa-shield-alt store-icon"></i>
+        <div class="store-title">Blindados</div>
+        <div class="store-price">Desde $49.99</div>
+        <p class="section-text">
+          Vehículos blindados para máxima protección en Los Santos. Ideales para roles de seguridad, escolta o transporte de valores.
+        </p>
+        <button class="store-button" onclick="openModal('armored-catalog')">VER CATÁLOGO</button>
+      `;
+
+      // Inserta la tarjeta al final de la lista de vehículos
+      const itemsDiv = vehiclesCategory.querySelector('.store-items');
+      if (itemsDiv) {
+        itemsDiv.appendChild(blindadosDiv);
+      }
+    }
+  });
+</script>

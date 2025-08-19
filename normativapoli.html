@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geo Life- Normativa de Policía</title>
+    <style>
+        :root {
+            --primary-color: #ff5555;
+            --secondary-color: #1e1e1e;
+            --text-color: #F5F6F5;
+            --background-color: #121212;
+            --border-color: #4a4a4a;
+            --hover-color: #e63939;
+            --transition: all 0.3s ease-in-out;
+            --accent-blue: #1e90ff;
+            --accent-green: #32cd32;
+            --accent-red: #ff4500;
+            --warning-bg: #8a413c;
+            --warning-border: #ffc107;
+            --tip-bg: #1b3c34;
+            --tip-border: #4caf50;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Merriweather', serif;
+            color: var(--text-color);
+            line-height: 1.7;
+            background-color: var(--background-color);
+            min-height: 100vh;
+            width: 100vw;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            border-top: 3px solid var(--primary-color);
+            padding-top: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #FF8A65;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h4 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #6EC1E4;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        p {
+            margin: 0 0 1.2rem 0;
+            text-align: justify;
+            font-size: 1rem;
+        }
+
+        ul {
+            list-style-type: disc;
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        ul li {
+            text-align: left;
+            margin-bottom: 0.75rem;
+            line-height: 1.6;
+        }
+
+        ul.rules li {
+            text-align: justify;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(180deg, #1a1a1a, #0f0f0f);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header .logo-container img {
+            height: 50px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        header .logo-container img:hover {
+            transform: scale(1.05);
+        }
+
+        header .server-info {
+            font-size: 0.85rem;
+            color: #b0b0b0;
+            margin-top: 0.5rem;
+        }
+
+        nav a {
+            margin: 0 1.2rem;
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        nav a:hover, nav a:focus {
+            color: var(--hover-color);
+            transform: scale(1.05);
+            outline: none;
+        }
+
+        .sidebar-left {
+            position: fixed;
+            top: 0;
+            width: 220px;
+            height: 100%;
+            background-color: var(--secondary-color);
+            border-right: 1px solid var(--border-color);
+            padding: 1rem;
+            z-index: 90;
+            transition: var(--transition);
+        }
+
+        .sidebar-left .sidebar-content {
+            max-height: 100vh;
+            overflow-y: auto;
+            transition: max-height 0.3s ease;
+        }
+
+        .sidebar-left.collapsed .sidebar-content {
+            max-height: 0;
+        }
+
+        .sidebar-left h2 {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .sidebar-left ul {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 1rem;
+        }
+
+        .sidebar-left ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-left ul li a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .sidebar-left ul li a:hover, .sidebar-left ul li a:focus {
+            color: var(--hover-color);
+            padding-left: 0.5rem;
+            outline: none;
+        }
+
+        .sidebar-logo {
+            width: 40px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin: 1rem auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .sidebar-left.collapsed .sidebar-logo {
+            margin: 1rem auto;
+        }
+
+        .submenu {
+            display: none;
+            padding-left: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .submenu.show {
+            display: block;
+        }
+
+        .progress-menu {
+            position: fixed;
+            right: 8px;
+            top: 80px;
+            width: 200px;
+            background: rgba(28, 37, 38, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid #2a2e31;
+            border-radius: 20px;
+            padding: 1.2rem;
+            z-index: 120;
+            max-height: calc(100vh - 90px);
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary-color) #1a1e21;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s ease;
+        }
+
+        .progress-menu::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .progress-menu::-webkit-scrollbar-track {
+            background: #1a1e21;
+            border-radius: 10px;
+        }
+
+        .progress-menu::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+
+        .progress-menu::-webkit-scrollbar-thumb:hover {
+            background: var(--hover-color);
+        }
+
+        .progress-menu h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1.2rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            background: #1a1e21;
+            border-bottom: 2px solid var(--primary-color);
+            padding: 0.6rem 0;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .progress-menu h3 .icon {
+            font-size: 1.3rem;
+            color: #ff8a65;
+        }
+
+        .progress-menu ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .progress-menu li {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.8rem;
+            background-color: #1a1e21;
+            border: 1px solid #2a2e31;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-color);
+            transition: all 0.4s ease;
+        }
+
+        .progress-menu li:hover, .progress-menu li:focus {
+            background-color: rgba(255, 85, 85, 0.2);
+            color: #ff8a65;
+            transform: scale(1.05);
+            box-shadow: 0 0 8px rgba(255, 85, 85, 0.3);
+            outline: none;
+        }
+
+        .progress-menu li.active {
+            background: linear-gradient(45deg, var(--primary-color), var(--hover-color));
+            color: #fff;
+            font-weight: 600;
+            border-radius: 50%;
+            border: none;
+            box-shadow: 0 0 8px rgba(255, 85, 85, 0.5);
+        }
+
+        .progress-menu li span.icon {
+            margin-right: 0.6rem;
+            font-size: 1.1rem;
+            color: var(--text-color);
+        }
+
+        .progress-menu li:hover span.icon, .progress-menu li.active span.icon {
+            color: #ff8a65;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--border-color);
+            z-index: 1000;
+        }
+
+        .progress-bar .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--hover-color));
+            width: 0;
+            transition: width 0.3s ease;
+        }
+
+        .content {
+            margin-top: 100px;
+            margin-left: 240px;
+            margin-right: 220px;
+            padding: 2rem;
+            text-align: left;
+        }
+
+        .content-section {
+            padding: 2rem;
+            margin-bottom: 2rem;
+            scroll-margin-top: 120px;
+        }
+
+        .content-section:empty {
+            display: none;
+        }
+
+        .content-subsection {
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .box {
+            max-width: 80%;
+            margin: 1rem 0;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        .box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .box.warning {
+            background-color: var(--warning-bg);
+            border-left: 4px solid var(--warning-border);
+        }
+
+        .box.tip {
+            background-color: var(--tip-bg);
+            border-left: 4px solid var(--tip-border);
+        }
+
+        .box h4 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            color: var(--text-color);
+        }
+
+        .icon {
+            font-size: 1.2rem;
+        }
+
+        footer {
+            background: linear-gradient(180deg, var(--background-color), var(--secondary-color));
+            text-align: center;
+            padding: 1.5rem;
+            color: #a0a0a0;
+            font-size: 0.95rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 3rem;
+        }
+
+        .pg-naranjo {
+            color: #ffa500;
+            font-weight: 600;
+        }
+
+        .pg-rojo {
+            color: var(--accent-red);
+            font-weight: 600;
+        }
+
+        .ref-blue { color: var(--accent-blue); font-weight: 600; }
+        .ref-green { color: var(--accent-green); font-weight: 600; }
+        .ref-red { color: var(--accent-red); font-weight: 600; }
+        .ref-yellow { color: #ffd700; font-weight: 600; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5rem;
+        }
+
+        table th, table td {
+            padding: 0.75rem;
+            vertical-align: top;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tab-box {
+            background-color: var(--secondary-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .tab-header {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 0.75rem;
+            color: var(--text-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .tab-btn:hover, .tab-btn:focus {
+            background-color: var(--secondary-color);
+            outline: none;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 1rem;
+            color: var(--text-color);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @media (min-width: 1400px) {
+            .content {
+                max-width: 1100px;
+                margin: 100px auto 0 auto;
+                padding: 0 1.5rem;
+            }
+            .progress-menu {
+                width: 200px;
+            }
+        }
+
+        @media (max-width: 1400px) {
+            .progress-menu {
+                width: 180px;
+                right: 8px;
+            }
+            .content {
+                margin-left: 240px;
+                margin-right: 200px;
+                max-width: 90vw;
+            }
+            .box {
+                max-width: 90%;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .progress-menu {
+                width: 160px;
+                right: 8px;
+            }
+            .content {
+                margin-left: 180px;
+                margin-right: 180px;
+                max-width: 95vw;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .progress-menu {
+                display: none;
+            }
+            .sidebar-left {
+                width: 80px;
+            }
+            .content {
+                margin-left: 90px;
+                margin-right: 1rem;
+                padding: 1rem;
+                max-width: 100%;
+            }
+            header .logo-container img {
+                height: 40px;
+            }
+            nav a {
+                margin: 0 0.8rem;
+                font-size: 0.9rem;
+            }
+            .box {
+                max-width: 100%;
+            }
+        }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.content-section');
+            const menuItems = document.querySelectorAll('.progress-menu li');
+            const sidebarItems = document.querySelectorAll('.sidebar-left .norma-links li a');
+
+            function scrollToSection(name) {
+                sections.forEach(section => {
+                    if (section.getAttribute('data-section') === name) {
+                        section.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            }
+
+            function updateProgress() {
+                let currentSection = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 120;
+                    const sectionBottom = sectionTop + section.offsetHeight;
+                    if (window.scrollY >= sectionTop && window.scrollY < sectionBottom) {
+                        currentSection = section.getAttribute('data-section');
+                    }
+                });
+                menuItems.forEach(item => {
+                    item.classList.remove('active');
+                    if (item.getAttribute('data-section') === currentSection) {
+                        item.classList.add('active');
+                    }
+                });
+                sidebarItems.forEach(item => {
+                    item.classList.remove('active');
+                    if (item.getAttribute('href').includes(currentSection)) {
+                        item.classList.add('active');
+                    }
+                });
+                updateProgressBar();
+            }
+
+            function updateProgressBar() {
+                const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                document.querySelector('.progress-bar .progress').style.width = scrolled + '%';
+            }
+
+            menuItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    scrollToSection(this.getAttribute('data-section'));
+                });
+                item.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        scrollToSection(this.getAttribute('data-section'));
+                    }
+                });
+            });
+
+            sidebarItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const sectionName = this.getAttribute('href').slice(1);
+                    scrollToSection(sectionName);
+                });
+            });
+
+            window.addEventListener('scroll', updateProgress);
+            updateProgress();
+        });
+
+        function toggleNormativas() {
+            const submenu = document.getElementById('submenu-normativas');
+            const icon = document.getElementById('normativas-icon');
+            submenu.classList.toggle('show');
+            icon.textContent = submenu.classList.contains('show') ? '▾' : '▸';
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="imagenes/personajes/discord-logo.gif" alt="Logotipo de Escuela RP">
+           
+        </div>
+        <nav>
+            <a href="index.html" aria-label="Ir a la página de inicio">Inicio</a>
+            <a href="que.html" aria-label="Ir a la página de acerca de">Acerca de</a>
+            <a href="normaprinci.html" aria-label="Ir a la página de reglas">Reglas</a>
+            <a href="#" aria-label="Ir a la página de contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <div class="sidebar-left">
+        <img src="imagenes/personajes/discord-logo.gif" alt="Logotipo de la sidebar" class="sidebar-logo">
+        <div class="sidebar-content">
+            <h2><span class="icon">📋</span> Normativa</h2>
+            <ul>
+                <li><a href="index.html" aria-label="Ir a la página de inicio"><span class="icon">🏠</span> INICIO</a></li>
+                <li><a href="que.html" aria-label="Información sobre Geo Life RP"><span class="icon">❓</span> ¿QUÉ ES GEO LIFE RP?</a></li>
+                <li><a href="descargas.html" aria-label="Ir a la página de descargas"><span class="icon">📥</span> DESCARGAS</a></li>
+                <li><a href="tienda.html" aria-label="Ir a la página de la tienda"><span class="icon">🛒</span> TIENDA</a></li>
+                <li><a href="javascript:void(0);" onclick="toggleNormativas()" id="normativas-toggle" aria-label="Toggle para normativas"><span class="icon">📖</span> NORMATIVAS <span id="normativas-icon">▸</span></a>
+                    <ul class="norma-links submenu" id="submenu-normativas">
+                        <li><a href="normativas-general.html" aria-label="Normativa General"><span class="icon">📘</span> Normativa General</a></li>
+                        <li><a href="normativas-ems.html" aria-label="Normativa EMS"><span class="icon">🚑</span> EMS</a></li>
+                        <li><a href="#" aria-label="Normativa Policía"><span class="icon">👮</span> Policía</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="progress-bar"><div class="progress"></div></div>
+    <div class="progress-menu">
+        <h3><span class="icon">📍</span> Secciones</h3>
+        <ul>
+            <li data-section="general" role="button" tabindex="0" aria-label="Ir a la sección General"><span class="icon">📜</span> General</li>
+            <li data-section="importante" role="button" tabindex="0" aria-label="Ir a la sección Importante"><span class="icon">⚠️</span> Importante</li>
+            <li data-section="armamentolspdsheriff" role="button" tabindex="0" aria-label="Ir a la sección Armamento"><span class="icon">🔫</span> Armamento</li>
+            <li data-section="procedimientodeingresodeservicio" role="button" tabindex="0" aria-label="Ir a la sección Ingreso de Servicio"><span class="icon">🚔</span> Ingreso de Servicio</li>
+            <li data-section="referencia" role="button" tabindex="0" aria-label="Ir a la sección Referencia"><span class="icon">🗺️</span> Referencia</li>
+            <li data-section="reglamentoderobos" role="button" tabindex="0" aria-label="Ir a la sección Reglamento de Robos"><span class="icon">💰</span> Reglamento de Robos</li>
+            <li data-section="tiroteoentrebandas" role="button" tabindex="0" aria-label="Ir a la sección Tiroteo entre Bandas"><span class="icon">🔥</span> Tiroteo entre Bandas</li>
+            <li data-section="reglaspersecucionesdurantelrobos" role="button" tabindex="0" aria-label="Ir a la sección Persecuciones durante Robos"><span class="icon">🏃‍♂️</span> Persecuciones durante Robos</li>
+            <li data-section="camarasdevigilancia" role="button" tabindex="0" aria-label="Ir a la sección Cámaras de Vigilancia"><span class="icon">📹</span> Cámaras de Vigilancia</li>
+            <li data-section="reporteaunpolicia" role="button" tabindex="0" aria-label="Ir a la sección Reporte a Policía"><span class="icon">📢</span> Reporte a Policía</li>
+            <li data-section="armamentoobjetosconfiscado" role="button" tabindex="0" aria-label="Ir a la sección Objetos Confiscados"><span class="icon">📦</span> Objetos Confiscados</li>
+            <li data-section="reglasdeingresoislas" role="button" tabindex="0" aria-label="Ir a la sección Ingreso a Islas"><span class="icon">🏝️</span> Ingreso a Islas</li>
+            <li data-section="multas" role="button" tabindex="0" aria-label="Ir a la sección Multas"><span class="icon">💸</span> Multas</li>
+            <li data-section="ingresofavelas" role="button" tabindex="0" aria-label="Ir a la sección Ingreso a Favelas"><span class="icon">🏚️</span> Ingreso a Favelas</li>
+        </ul>
+    </div>
+
+    <div class="content">
+        <div class="content-section" data-section="general">
+            <h1><span class="icon">👮</span> Normativa de Policía</h1>
+            <h2><span class="icon">📜</span> General</h2>
+            <ul>
+                <li>La corrupción y la actividad ilegal queda totalmente prohibida y no se tolerará bajo ningún concepto.</li>
+                <li>Las faltas de respeto entre compañeros y superiores están prohibidas y serán sancionadas disciplinariamente.</li>
+                <li>Toda orden de un mando o superior debe ser acatada y cumplida obligatoriamente. Su incumplimiento resultará en sanción disciplinaria.</li>
+                <li>Saludar es un signo de respeto y deberán de saludar con (/e salute) siempre a rangos superiores.</li>
+                <li>Respetar a todos los individuos sin discriminar su género, creencia o etnia. No se tolerará la ofensa hacia cualquier colectivo.</li>
+                <li>Un policía tiene derecho a pedirle el DNI a cualquier civil en la situación que sea.</li>
+                <li>Está totalmente prohibido poseer material policial fuera de servicio a menos que tenga autorización explícita de un superior.</li>
+                <li>La policía sólo hará uso del arma letal si son amenazados con otra arma letal o con cualquier herramienta u objeto que ponga en peligro una vida. También podrán sacar su arma letal si sienten que su vida o la de sus compañeros peligran.</li>
+                <li>La policía tiene la obligación de leer los derechos al detenido antes de entrar en comisaría, a no ser que la situación obligue a trasladar de urgencia al detenido, en cuyo caso se le podrán leer en comisaría y siempre antes de emprender alguna acción legal contra el sujeto. Si empiezan a procesar al detenido (identificar, cachear...) sin haberlos leído, la policía tendrá que liberar al detenido y retirar los cargos.</li>
+                <li>Los policías que hayan sido abatidos durante un procedimiento, no podrán reincorporarse al procedimiento en curso.</li>
+                <li>Una vez iniciado un atraco, secuestro o robo, la policía NO podrá solicitar refuerzos.</li>
+                <li>La policía tiene el derecho de anunciar la cancelación de un robo, atraco o secuestro en el caso de que sea estrictamente necesario. Los atracadores o secuestradores deberán cancelar el rol iniciado.</li>
+                <li>La policía en todo momento debe respetar las negociaciones y peticiones.</li>
+                <li>La policía podrá emprender acciones legales contra una persona si esta es denunciada por cualquier ciudadano y si se llega a la conclusión o si tienen indicios de que el denunciado ha cometido un crimen.</li>
+                <li>Pasados entre 15 y 20 minutos de negociación la policía tiene derecho a romper negociaciones en el caso de que los atracadores no cooperen o no valoren la vida de los rehenes.</li>
+                <li>Se prohíbe rematar los cuerpos abatidos de procedimiento resultante de algún tiroteo.</li>
+            </ul>
+            <div class="box warning">
+                <h4><span class="icon">⚠️</span> Advertencia:</h4>
+                <p><strong>Evite</strong> cualquier forma de corrupción, faltas de respeto o incumplimiento de órdenes. Estas acciones están estrictamente prohibidas y resultarán en sanciones disciplinarias severas que pueden incluir la expulsión del cuerpo policial.</p>
+            </div>
+            <div class="box tip">
+                <h4><span class="icon">✅</span> Consejo:</h4>
+                <p>Fomente un ambiente de respeto utilizando el saludo (/e salute) con superiores y tratando a todos los individuos con <strong>Fairplay</strong>, sin discriminar por género, creencia o etnia.</p>
+            </div>
+        </div>
+
+        <div class="content-section" data-section="importante">
+            <h2><span class="icon">⚠️</span> Importante</h2>
+            <p>La policía debe actuar con proporcionalidad y moderación en el uso de la fuerza.</p>
+            <p>Se prohíbe cualquier forma de discriminación durante el ejercicio de sus funciones.</p>
+            <p>Los policías deben mantener la confidencialidad de la información clasificada a la que tenga acceso en el ejercicio de sus funciones. (La divulgación de antecedentes penales a civiles solo se realizará previa solicitud expresa del individuo en cuestión. En ausencia de dicha solicitud, no se revelarán los antecedentes penales de un individuo a otros. Del mismo modo, cualquier otro documento clasificado o información investigativa no será revelado para mantener la confidencialidad de las investigaciones)</p>
+            <p>Se exige integridad y honestidad en todas las transacciones financieras y actividades económicas de los policías.</p>
+            <p>Se debe garantizar la seguridad y el bienestar de los ciudadanos durante cualquier intervención policial.</p>
+            <div class="box warning">
+                <h4><span class="icon">⚠️</span> Advertencia:</h4>
+                <p><strong>Evite</strong> cualquier forma de discriminación o divulgación de información clasificada. Estas acciones violan las normativas y pueden derivar en sanciones graves.</p>
+            </div>
+            <div class="box tip">
+                <h4><span class="icon">✅</span> Consejo:</h4>
+                <p>Priorice la proporcionalidad y moderación en el uso de la fuerza para garantizar un rol seguro y respetuoso, manteniendo siempre el <strong>Fairplay</strong>.</p>
+            </div>
+        </div>
+
+        <div class="content-section" data-section="armamentolspdsheriff">
+            <h2><span class="icon">🔫</span> Armamento: LSPD/Sheriff</h2>
+            <ul>
+                <li>Porra policial</li>
+                <li>Taser</li>
+                <li>Linterna</li>
+                <li>Pistola de combate</li>
+                <li>Tablet de trabajo</li>
+                <li>(100+ Balas)</li>
+            </ul>
+            <p>Se debe respetar y utilizar los tipos de herramientas reglamentarias indicadas. No se permitirá alguna modificación extra de las herramientas ya indicadas.</p>
+            <p>Se prohíbe estrictamente el uso personal del armamento policial fuera del servicio, así como su posesión en residencias particulares, bajo pena de sanciones disciplinarias graves y la posible revocación del cargo policial.</p>
+            <div class="box warning">
+                <h4><span class="icon">⚠️</span> Advertencia:</h4>
+                <p><strong>Evite</strong> el uso o posesión personal del armamento policial fuera de servicio. Esto está estrictamente prohibido y puede resultar en la revocación del cargo.</p>
+            </div>
+        </div>
+
+        <div class="content-section" data-section="procedimientodeingresodeservicio">
+            <h2><span class="icon">🚔</span> Procedimiento de Ingreso de Servicio</h2>
+            <p>Al ingresar en servicio lo primero que se debe hacer es dirigirse a la zona de armería y sacar las herramientas policiales que ya se han indicado correspondientemente.</p>
+            <p>Luego se notifica a mando mediante la radio interna su ingreso de servicio correspondiente. Ejemplo: Po-ll Arturo Lopez para central presento mi 10-08 (Uno no puede autoasignarse a un adam o operativo, a no ser de que la situación lo requiera).</p>
+            <p>Una vez que ya sea asignado por central se presenta por la radio interna su inicio de patrullaje. Ejemplo: Adam 10 realiza su Cod.2 por zona 2.</p>
+            <p>A la hora de haber una alerta de nivel bajo como: venta de droga, robo de vehículo, robo pequeño o conflictos públicos con los civiles, no es necesario informar de forma directa a mando, se puede informar mediante radio interna que el adam en específico acude a ese llamado (en caso de que dos adam quieran acudir a la misma alerta, mando tomará la tarea de asignar a uno de los dos adam para que solo ellos acudan).</p>
+            <div class="box tip">
+                <h4><span class="icon">✅</span> Consejo:</h4>
+                <p>Utilice una comunicación clara y precisa por radio al notificar su ingreso de servicio o patrullaje, siguiendo el protocolo para mantener un rol organizado y profesional.</p>
+            </div>
+        </div>
+
+        <div class="content-section" data-section="referencia">
+            <h2><span class="icon">🗺️</span> Referencia</h2>
+            <p><span class="ref-blue">Referencia Azul 🔵</span>: La LSPD utilizará la referencia de color azul como un distintivo en el GPS.</p>
+            <p><span class="ref-green">Referencia Verde 🟢</span>: La BCSO utilizará la referencia de color verde como un distintivo en el GPS.</p>
+            <p><span class="ref-red">Referencia Rojo 🔴</span>: Esta referencia indica en el GPS cuando hay un QRR en curso, esto es tanto para la unidad LSPD y la BCSO.</p>
+            <p>Unidad Pegasus / Águila 🛩️: Al estar asignado en una aeronave, tanto como en un patrullaje o un operativo se deberá indicar la referencia distintiva de dicha unidad con el color correspondiente de cada jurisdicción.</p>
+            <p>Unidad Mary 🚴: Al estar asignado en la unidad mary se deberá colocar la referencia correspondiente con el color asignado a su jurisdicción.</p>
+            <p>TAC: Al estar asignado en un TAC por un procedimiento en curso, el encargado del TAC asignará una referencia de color distintivo del TAC a diferencia de las demás unidades para diferenciar los procedimientos en curso.</p>
+        </div>
+
+        <div class="content-section" data-section="reglamentoderobos">
+            <h2><span class="icon">💰</span> Reglamento de Robos</h2>
+            <div class="content-subsection">
+                <h3><span class="icon">🏠</span> Robos Chicos (Casas / Tiendas)</h3>
+                <ul>
+                    <li>Asaltantes: Máximo 2</li>
+                    <li>Policías: Máximo 3</li>
+                    <li>Rehenes permitidos: Máximo 1</li>
+                    <li>Vehículo: Máximo 1 Vehículo/Moto por parte de los asaltantes</li>
+                    <li>Disponible para: Cualquier ciudadano</li>
+                    <li>Armamento permitido: arma blanca o pistola 9 mm</li>
+                    <li>Cooldown: 30 minutos</li>
+                    <li>Prohibido robar con vehículos propios y vehículos addon</li>
+                </ul>
+            </div>
+            <div class="content-subsection">
+                <h3><span class="icon">🏪</span> Robos Medianos (Ammu Nation / Flecca / Chatarreria / Joyeria)</h3>
+                <ul>
+                    <li>Asaltantes: Mínimo 4, Máximo 6. (El 65% tiene que estar dentro del lugar)</li>
+                    <li>Policías: Mínimo 5, Máximo 7</li>
+                    <li>Rehenes permitidos: Máximo 4</li>
+                    <li>Vehículo: Máximo 1 vehículo por parte de los asaltantes</li>
+                    <li>Disponible para: Organizaciones Criminales</li>
+                    <li>Armamento permitido: Pistola 9mm</li>
+                    <li>Cooldown: 30 minutos</li>
+                    <li>Prohibido robar con vehículos propios y vehículos addon</li>
+                </ul>
+            </div>
+            <div class="content-subsection">
+                <h3><span class="icon">🏦</span> Robos Grandes (Banco Central)</h3>
+                <ul>
+                    <li>Asaltantes: Mínimo 6, Máximo 10</li>
+                    <li>Policías: Mínimo 7, Máximo 11</li>
+                    <li>Rehenes permitidos: 6</li>
+                    <li>Vehículo: 2 vehículos por parte de los asaltantes</li>
+                    <li>Disponible para: Organizaciones Criminales</li>
+                    <li>Armamento permitido: SMG o Rifles</li>
+                    <li>Cooldown: 48 horas</li>
+                    <li>Prohibido robar con vehículos propios y vehículos addon</li>
+                </ul>
+            </div>
+            <div class="content-subsection">
+                <h3><span class="icon">🚫</span> Robo Civiles</h3>
+                <p>PROHIBIDO ROBAR A CIVILES.</p>
+                <div class="box warning">
+                    <h4><span class="icon">⚠️</span> Advertencia:</h4>
+                    <p>Robar a civiles está estrictamente prohibido y constituye una violación grave del <strong>Fairplay</strong>. Los infractores enfrentarán sanciones severas.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section" data-section="tiroteoentrebandas">
+            <h2><span class="icon">🔥</span> Tiroteo entre Bandas</h2>
+            <p>El entorno tendrá que ser enviado por algún miembro de la banda ROLEANDO y entendiendo que el entorno lo envía una 3ra persona que está viendo los hechos. En este entorno tendrá que estar aclarado COMO MÍNIMO: Cantidad de personas, colores de las bandas, armamento, lugar.</p>
+            <p>Una vez enviado el entorno, correrá el tiempo de 10min. Una vez terminado el tiempo aún si en dicho tiempo no terminaron por abatirse todos los miembros de la banda rival, la policía podrá acudir a la zona. La policía tendrá la libertad de decidir qué hacer en el momento por ejemplo: En caso de que haya un bando "perdedor" y uno "ganador", elegirá si perseguir al ganador o quedarse con el perdedor y realizar sus respectivos procesos.</p>
+            <p>En el caso de que en el tiempo de 10 min no terminaron por abatirse entre dichas bandas, la policía decidirá qué hacer, si intervenir en el tiroteo o no. También deberán mandar el entorno con la cantidad de miembros que sobrevivieron, para así en el caso de persecución la policía lo hará con la cantidad correspondiente. Por ejemplo: Si sobreviven 2 la policía los perseguirá siendo 4. Siempre serán dos más de la cantidad que sobrevivan.</p>
+            <p>En el caso de que la policía acuda después de los 10min, sabrá en el momento que tiene el riesgo de ser disparado una vez llegue a la zona. Esto también incluye arriba del vehículo.</p>
+            <p>La policía deberá usar el mismo armamento que los sujetos en disputa.</p>
+            <p>La cantidad de integrantes de las bandas del rol de tiroteo será de 8 por lado.</p>
+            <p>La cantidad de integrantes de la policía que podrán acudir será de 9.</p>
+            <p>En el caso de que los integrantes de la banda al cual decidieron perseguir, ingresa a su barrio sabiendo que habrá más integrantes de la misma allí, podrán acudir con la malla entera, disponible en el momento.</p>
+            <p>Cuando la persecución inicie, y en esta se cumplan los requisitos que se mencionó anteriormente en el apartado de persecuciones, estarán obligados a detener el vehículo. La continuación de la persecución con estas ruedas pinchadas, será considerado PG.</p>
+            <p>En el caso de no aclarar en el entorno cuántos sujetos son, la policía podrá acudir con toda la malla disponible en el momento.</p>
+            <p>En caso de no mandar el entorno con los requisitos mínimos, la policía podrá acudir sin previo aviso, ya que solo tendrán alerta de disparos. Y también podrán detener al que se considere sospechoso.</p>
+            <div class="box tip">
+                <h4><span class="icon">✅</span> Consejo:</h4>
+                <p>Envíe un entorno claro y detallado (cantidad de personas, colores, armamento, lugar) para garantizar un rol justo y evitar malentendidos con la policía.</p>
+            </div>
+        </div>
+
+        <div class="content-section" data-section="reglaspersecucionesdurantelrobos">
+            <h2><span class="icon">🏃‍♂️</span> Reglas para Persecuciones durante Robos</h2>
+            <div class="content-subsection">
+                <h3><span class="icon">🚨</span> Persecución Obligatoria</h3>
+                <p>Se debe iniciar la persecución en cualquier tipo de robo.</p>
+            </div>
+            <div class="content-subsection">
+                <h3><span class="icon">⏳</span> Corte de Negociaciones</h3>
+                <p>Después de 30 segundos sobre las vías del tren, se considerará como corte de negociaciones.</p>
+                <p>30 segundos en contramano.</p>
+                <p>Conducción temeraria (en el caso de atropellar a civiles o poner en riesgo la vida de los civiles) En todo caso este corte de negociación será supervisado por el rango a cargo de la operación y notificado a mando para supervisar la persecución y aprobar el corte de negociación.</p>
+            </div>
+            <div class="content-subsection">
+                <h3><span class="icon">🛣️</span> Uso de Saltos o Callejones</h3>
+                <p>Se pueden utilizar saltos o callejones siempre que respeten un mínimo de coherencia con la realidad.</p>
+            </div>
+            <div class="content-subsection">
+                <h3><span class="icon">🔫</span> Disparos durante la Persecución</h3>
+                <p>No se puede disparar a los vehículos en persecución sin dar al menos 3 avisos claros.</p>
+                <div class="box warning">
+                    <h4><span class="icon">⚠️</span> Advertencia:</h4>
+                    <p><strong>Evite</strong> disparar a vehículos en persecución sin dar al menos 3 avisos claros. Esto constituye una violación del <strong>Fairplay</strong> y puede resultar en sanciones.</p>
+                </div>
+            </div>
+            <div class="content-subsection">
+                <h3><span class="icon">📢</span> Indicación del Motivo de la Detención</h3>
+                <p>Antes de leer los derechos a un sospechoso, se debe indicar el motivo de su detención de manera clara y precisa.</p>
+                <div class="box tip">
+                    <h4><span class="icon">✅</span> Consejo:</h4>
+                    <p>Indique siempre el motivo de la detención de forma clara para evitar malentendidos y garantizar un procedimiento justo y transparente.</p>
+                </div>
+            </div>
+            <div class="content-subsection">
+                <h3><span class="icon">🚪</span> Lectura de Derechos en Dependencias Policiales</h3>
+                <p>Los derechos deben ser leídos antes de ingresar a dependencias policiales, a menos que exista una situación específica de peligro que lo impida.</p>
+            </div>
+            <div class="content-subsection">
+                <h3><span class="icon">😴</span> Excepción para Detenidos Inconscientes</h3>
+                <p>Si el detenido entra inconsciente a dependencias, los derechos no serán leídos en ese momento, pero se harán antes de aplicar sanciones.</p>
+            </div>
+            <div class="content-subsection">
+                <h3><span class="icon">⚖️</span> Derechos del Detenido</h3>
+                <ul>
+                    <li>Tiene derecho a saber el motivo de la detención (se le explica los motivos como corresponde).</li>
+                    <li>Tiene derecho a guardar silencio, todo lo que diga podrá y será utilizado en su contra.</li>
+                    <li>Tiene derecho a no responder ninguna pregunta que se le formule.</li>
+                    <li>Tiene derecho a un abogado (en caso de no ser una detención flagrante).</li>
+                    <li>Tiene derecho a comida, bebida y asistencia sanitaria en caso de que lo requiera.</li>
+                    <li>Tiene derecho a una llamada de un minuto frente a un oficial de la policía para informar sobre la situación en la que se encuentra.</li>
+                </ul>
+            </div>
+            <div class="content-subsection">
+                <h3><span class="icon">⚠️</span> Consecuencia de NO leer los derechos</h3>
+                <p>Si un oficial no lee los derechos o lo hace incorrectamente, el detenido puede solicitar el "habeas corpus", lo que resultará en su liberación de cargos y posibles sanciones económicas.</p>
+            </div>
+        </div>
+
+        <div class="content-section" data-section="camarasdevigilancia">
+            <h2><span class="icon">📹</span> Cámaras de Vigilancia</h2>
+            <p>Las cámaras visibles distribuidas en toda la ciudad podrán ser roleadas, para obtener grabaciones de lugares que de manera IC no haya un usuario encargándose de ese local se deberá solicitar al departamento de policía que lo solicite al local, esto mismo con edificios, agencias del gobierno.</p>
+            <p>Los BodyCam en los uniformes de la policía deben ser visibles para poder rolear la grabación de la misma. La body cam siempre tomará video solamente de todo lo que tenga delante.</p>
+            <p>Las cámaras en las patrullas también tomarán video únicamente de todo lo que tengan delante.</p>
+            <div class="box tip">
+                <h4><span class="icon">✅</span> Consejo:</h4>
+                <p>Rolee el uso de cámaras de vigilancia y body cams de manera coherente, solicitando grabaciones a través de los canales adecuados para mantener un rol inmersivo.</p>
+            </div>
+        </div>
+
+        <div class="content-section" data-section="reporteaunpolicia">
+            <h2><span class="icon">📢</span> Reporte a un Policía</h2>
+            <p>Para realizar un reporte de manera OOC a un miembro de la policía se deberá abrir un ticket en el discord explicar lo sucedido y aportar las pruebas de lo que consideran que se realizó de mala manera por los miembros de la policía.</p>
+            <div class="box tip">
+                <h4><span class="icon">✅</span> Consejo:</h4>
+                <p>Prepare un reporte claro y detallado en el ticket de Discord, incluyendo pruebas específicas, para facilitar la resolución de cualquier problema con un oficial.</p>
+            </div>
+        </div>
+
+        <div class="content-section" data-section="armamentoobjetosconfiscado">
+            <h2><span class="icon">📦</span> Armamento y Objetos Confiscado</h2>
+            <p>Los armamentos y objetos confiscados de civiles deberán guardar en el almacén de evidencias de la comisaría, ningún oficial deberá de quedarse con lo confiscado para su uso personal o venta.</p>
+        </div>
+
+        <div class="content-section" data-section="reglasdeingresoislas">
+            <h2><span class="icon">🏝️</span> Reglas de Ingreso a Islas</h2>
+            <p>Para ingresar a las islas de Cayo Perico debe haber más de +12 Policías en servicio.</p>
+            <p>Para ingresar a las islas de RoxWood debe haber más de +12 Policías en servicio.</p>
+            <p>En caso de ser abatidos en una de las islas se debe tirar de la E sin importar por qué haya EMS en servicio (Se debe rolear PKT).</p>
+            <p>Se debe tener en cuenta que es una zona peligrosa por más que haya un llamado de disparo en la zona no se debe acudir a menos que sean +12 Policías.</p>
+            <p>Armamento para poder ingresar a las Islas dependiendo del llamado que sea sería de Clase C o D.</p>
+            <p>Informar por /an Que la LSPD va ingresar a la zona de Cayo Perico y mencionar que se toma como zona roja y que cualquier civil será abatido en la zona sin previo aviso.</p>
+            <p>En la Isla de Roxwood en caso de alerta de venta de Droga 320 o Disparo 215, se podrá acudir con 2 policías o 3 en caso de no ver un entorno especificando la cantidad de sujetos.</p>
+            <div class="box warning">
+                <h4><span class="icon">⚠️</span> Advertencia:</h4>
+                <p><strong>Evite</strong> ingresar a las islas de Cayo Perico o Roxwood con menos de 12 policías en servicio. Esto puede comprometer la seguridad y el <strong>Fairplay</strong> del rol.</p>
+            </div>
+        </div>
+
+        <div class="content-section" data-section="multas">
+            <h2><span class="icon">💸</span> Multas</h2>
+            <div class="content-subsection">
+                <h3><span class="icon">🏦</span> Multas para Robos Organizados</h3>
+                <p>Si un civil participa en un robo organizado, no se le podrá dar otras multas más que la del robo que ha realizado.</p>
+                <p>Es decir, si un civil ha robado un <strong>Banco Chico</strong> (el cual es de grado 2), se le debe aplicar únicamente la multa por realizar un <strong>robo de grado 2</strong>. En caso de no tener DNI, también se le debería aplicar la respectiva multa.</p>
+            </div>
+            <div class="content-subsection">
+                <h3><span class="icon">⚖️</span> Multas en Situaciones Generales</h3>
+                <p>En situaciones generales las multas deben ser aplicadas con normalidad, dependiendo las acciones realizadas por el civil/delincuente. Es decir, cada infracción cometida debería equivaler a su multa correspondiente.</p>
+            </div>
+            <div class="box warning">
+                <h4><span class="icon">⚠️</span> Advertencia:</h4>
+                <p>Aplique únicamente las multas correspondientes al tipo de robo organizado cometido, evitando acumular multas adicionales que no correspondan al <strong>Fairplay</strong>.</p>
+            </div>
+        </div>
+
+        <div class="content-section" data-section="ingresofavelas">
+            <h2><span class="icon">🏚️</span> Ingreso a Favelas</h2>
+            <p>Reglas específicas para el ingreso a favelas no están detalladas en este documento. Se aplicarán las normativas generales de intervención policial.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Escuela RP - Todos los derechos reservados</p>
+    </footer>
+</body>
+</html>

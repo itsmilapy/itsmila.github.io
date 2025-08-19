@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geo Life RP</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* RESET + GLOBAL */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      height: 100%;
+      background: url('imagenes/personajes/fondo1.png') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+    }
+
+    /* HEADER */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.95), rgba(20, 20, 20, 0.9));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 2rem;
+      z-index: 100;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    }
+
+    header .logo-container {
+      display: flex;
+      flex-direction: column;
+    }
+
+    header .logo-container img {
+      height: 70px;
+      vertical-align: middle;
+      max-height: 70px;
+      object-fit: contain;
+    }
+
+    header .server-info {
+      font-size: 0.9rem;
+      color: #a0a0a0;
+      margin-top: 0.3rem;
+    }
+
+    nav a {
+      margin: 0 1.2rem;
+      color: #e0e0e0;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #ff0000;
+      transform: scale(1.05);
+    }
+
+    /* HISTORIA */
+    .historia {
+      padding: 150px 20px 80px;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.6);
+      animation: fadeUp 1.3s ease-in-out;
+    }
+
+    .historia h2 {
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+    }
+
+    .historia-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem;
+      border-radius: 16px;
+      transition: transform 0.3s ease;
+    }
+
+    .historia-box:hover {
+      transform: translateY(-10px);
+    }
+
+    .historia-box p {
+      font-size: 1.2rem;
+      color: #ccc;
+      line-height: 1.6;
+    }
+
+    /* SOBRE NOSOTROS */
+    .sobre-nosotros {
+      padding: 80px 20px;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.6);
+      animation: fadeUp 1.5s ease-in-out;
+    }
+
+    .sobre-nosotros h2 {
+      font-size:3.5rem;
+      margin-bottom: 40px;
+    }
+
+    .cards-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      width: 300px;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      opacity: 0;
+      animation: fadeUpCard 1s ease forwards;
+    }
+
+    .card:nth-child(1) { animation-delay: 0.3s; }
+    .card:nth-child(2) { animation-delay: 0.6s; }
+    .card:nth-child(3) { animation-delay: 0.9s; }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2), 0 0 15px #ff0000, 0 0 30px #ff0000;
+    }
+
+    .card i {
+      font-size: 3rem;
+      color: rgb(233, 238, 228);
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 1.5rem;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #ccc;
+    }
+
+    @media (max-width: 768px) {
+      .cards-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .historia-box {
+        padding: 1.5rem;
+      }
+
+      header .logo-container img {
+        max-height: 50px;
+      }
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUpCard {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(75, 82, 182, 0.5); }
+      70% { box-shadow: 0 0 0 15px rgba(255, 0, 0, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-container">
+      <img src="imagenes/personajes/discord-logo.gif" alt="Geo Life RP Logo">
+      <div class="server-info"></div>
+    </div>
+    <nav>
+      <a href="index.html">INICIO</a>
+      <a href="que.html">¿QUÉ ES GEO LIFE RP?</a>
+      <a href="normaprinci.html">NORMATIVAS</a>
+      <a href="tienda.html">TIENDA</a>
+    </nav>
+  </header>
+
+  <!-- HISTORIA -->
+  <section class="historia" id="inicio">
+    <h2>Nuestra Historia</h2>
+    <div class="historia-box">
+      <p>Geo Life RP comenzó en 2023 con un grupo de entusiastas del rol que soñaban con un servidor único en Paraguay. Desde sus humildes inicios, hemos crecido hasta convertirnos en la comunidad líder de FiveM en la región, gracias a nuestro compromiso con la calidad, la inmersión y una comunidad activa que sigue expandiéndose cada día.</p>
+    </div>
+  </section>
+
+  <!-- SOBRE NOSOTROS -->
+  <section class="sobre-nosotros" id="sobre-nosotros">
+    <h2>Sobre Nosotros</h2>
+    <div class="cards-container">
+      <div class="card">
+        <i class="fas fa-users"></i>
+        <h3>Nuestra Comunidad</h3>
+        <p>Contamos con jugadores apasionados y comprometidos que crean historias increíbles todos los días.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-history"></i>
+        <h3>Desde 2023</h3>
+        <p>Nacimos con una misión: ofrecer el mejor rol serio del país, con servidores estables y staff activo.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-bullseye"></i>
+        <h3>Nuestro Objetivo</h3>
+        <p>Crear una experiencia de rol realista, divertida y ordenada para todos los jugadores que buscan algo diferente.</p>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

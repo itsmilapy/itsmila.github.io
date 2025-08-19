@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estado de Negocios - Escuela RP</title>
+    <style>
+        :root {
+            --primary-color: #ff5555;
+            --secondary-color: #1e1e1e;
+            --text-color: #F5F6F5;
+            --background-color: #121212;
+            --border-color: #4a4a4a;
+            --available-color: #32cd32;
+            --sold-color: #ff4500;
+            --permanent-color: #ffa500;
+            --transition: all 0.3s ease-in-out;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-color);
+            background: linear-gradient(135deg, #121212 0%, #1c2526 50%, #0a0a0a 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .update-date {
+            font-size: 0.9rem;
+            color: #b0b0b0;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--secondary-color);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        thead {
+            background: linear-gradient(180deg, #1a1a1a, #0f0f0f);
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.95rem;
+        }
+
+        th {
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+        }
+
+        td {
+            color: var(--text-color);
+        }
+
+        tr:hover {
+            background-color: rgba(255, 85, 85, 0.1);
+            transition: var(--transition);
+        }
+
+        .status-disponible {
+            color: var(--available-color);
+            font-weight: 600;
+        }
+
+        .status-vendida {
+            color: var(--sold-color);
+            font-weight: 600;
+        }
+
+        .status-permanente {
+            color: var(--permanent-color);
+            font-weight: 600;
+        }
+
+        .category-row {
+            background-color: rgba(255, 85, 85, 0.05);
+            font-weight: 700;
+            color: #ff8a65;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            th, td {
+                padding: 0.75rem;
+                font-size: 0.85rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            table {
+                font-size: 0.8rem;
+            }
+
+            th, td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Estado de Negocios - Escuela RP</h1>
+        <div class="update-date">Última actualización: 31 jul 2025</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Categoría</th>
+                    <th>Nombre</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="category-row">
+                    <td colspan="3">CLUB</td>
+                </tr>
+                <tr>
+                    <td>CLUB</td>
+                    <td>Galaxy Nightclub</td>
+                    <td class="status-disponible">DISPONIBLE</td>
+                </tr>
+                <tr>
+                    <td>CLUB</td>
+                    <td>Haute Luxury</td>
+                    <td class="status-permanente">PERMANENTE</td>
+                </tr>
+                <tr>
+                    <td>CLUB</td>
+                    <td>Lux Night Club</td>
+                    <td class="status-vendida">VENDIDA</td>
+                </tr>
+                <tr>
+                    <td>CLUB</td>
+                    <td>Pearls Nightclub</td>
+                    <td class="status-disponible">DISPONIBLE</td>
+                </tr>
+                <tr>
+                    <td>CLUB</td>
+                    <td>Parceros Club</td>
+                    <td class="status-permanente">PERMANENTE</td>
+                </tr>
+                <tr>
+                    <td>CLUB</td>
+                    <td>Tropical Heights Club</td>
+                    <td class="status-disponible">DISPONIBLE</td>
+                </tr>
+                <tr>
+                    <td>CLUB</td>
+                    <td>Vanilla Club</td>
+                    <td class="status-permanente">PERMANENTE</td>
+                </tr>
+                <tr class="category-row">
+                    <td colspan="3">LOCALES</td>
+                </tr>
+                <tr>
+                    <td>LOCALES</td>
+                    <td>Casino</td>
+                    <td class="status-vendida">VENDIDA</td>
+                </tr>
+                <tr>
+                    <td>LOCALES</td>
+                    <td>Digital Store</td>
+                    <td class="status-permanente">PERMANENTE</td>
+                </tr>
+                <tr>
+                    <td>LOCALES</td>
+                    <td>Weazel New</td>
+                    <td class="status-disponible">DISPONIBLE</td>
+                </tr>
+                <tr>
+                    <td>LOCALES</td>
+                    <td>White Widow - Cannabis Shop</td>
+                    <td class="status-vendida">VENDIDA</td>
+                </tr>
+                <tr class="category-row">
+                    <td colspan="3">RESTAURANTES</td>
+                </tr>
+                <tr>
+                    <td>RESTAURANTES</td>
+                    <td>Atom Burger</td>
+                    <td class="status-disponible">DISPONIBLE</td>
+                </tr>
+                <tr>
+                    <td>RESTAURANTES</td>
+                    <td>Bar Rancho Caliente</td>
+                    <td class="status-permanente">PERMANENTE</td>
+                </tr>
+                <tr>
+                    <td>RESTAURANTES</td>
+                    <td>Billiards Pool Club</td>
+                    <td class="status-disponible">DISPONIBLE</td>
+                </tr>
+                <tr>
+                    <td>RESTAURANTES</td>
+                    <td>Burger Shot</td>
+                    <td class="status-disponible">DISPONIBLE</td>
+                </tr>
+                <tr>
+                    <td>RESTAURANTES</td>
+                    <td>Custom Motorcycles - Sandy</td>
+                    <td class="status-vendida">VENDIDA</td>
+                </tr>
+                <tr>
+                    <td>RESTAURANTES</td>
+                    <td>KOI</td>
+                    <td class="status-disponible">DISPONIBLE</td>
+                </tr>
+                <tr>
+                    <td>RESTAURANTES</td>
+                    <td>La Linterna - Mexican Restaurant</td>
+                    <td class="status-vendida">VENDIDA</td>
+                </tr>
+                <tr>
+                    <td>RESTAURANTES</td>
+                    <td>Luchetti’s Pizzas</td>
+                    <td class="status-vendida">VENDIDA</td>
+                </tr>
+                <tr>
+                    <td>RESTAURANTES</td>
+                    <td>Sakura Sushi Bar</td>
+                    <td class="status-disponible">DISPONIBLE</td>
+                </tr>
+                <tr>
+                    <td>RESTAURANTES</td>
+                    <td>Taverna</td>
+                    <td class="status-disponible">DISPONIBLE</td>
+                </tr>
+                <tr>
+                    <td>RESTAURANTES</td>
+                    <td>Tequila-la</td>
+                    <td class="status-vendida">VENDIDA</td>
+                </tr>
+                <tr>
+                    <td>RESTAURANTES</td>
+                    <td>UWU Cafe</td>
+                    <td class="status-vendida">VENDIDA</td>
+                </tr>
+                <tr>
+                    <td>RESTAURANTES</td>
+                    <td>Yellow Jack</td>
+                    <td class="status-disponible">DISPONIBLE</td>
+                </tr>
+                <tr>
+                    <td>RESTAURANTES</td>
+                    <td>Anarchy</td>
+                    <td class="status-vendida">VENDIDA</td>
+                </tr>
+                <tr class="category-row">
+                    <td colspan="3">TALLERES</td>
+                </tr>
+                <tr>
+                    <td>TALLERES</td>
+                    <td>Auto Exotic</td>
+                    <td class="status-vendida">VENDIDA</td>
+                </tr>
+                <tr>
+                    <td>TALLERES</td>
+                    <td>Auto Repairs</td>
+                    <td class="status-disponible">DISPONIBLE</td>
+                </tr>
+                <tr>
+                    <td>TALLERES</td>
+                    <td>Benny's Motorworks</td>
+                    <td class="status-vendida">VENDIDA</td>
+                </tr>
+                <tr>
+                    <td>TALLERES</td>
+                    <td>Big Custom Workshop</td>
+                    <td class="status-permanente">PERMANENTE</td>
+                </tr>
+                <tr>
+                    <td>TALLERES</td>
+                    <td>Hayes</td>
+                    <td class="status-permanente">PERMANENTE</td>
+                </tr>
+                <tr>
+                    <td>TALLERES</td>
+                    <td>Los Santos Custom</td>
+                    <td class="status-permanente">PERMANENTE</td>
+                </tr>
+                <tr>
+                    <td>TALLERES</td>
+                    <td>Race Tech</td>
+                    <td class="status-vendida">VENDIDA</td>
+                </tr>
+                <tr>
+                    <td>TALLERES</td>
+                    <td>RWB Garage</td>
+                    <td class="status-permanente">PERMANENTE</td>
+                </tr>
+                <tr>
+                    <td>TALLERES</td>
+                    <td>SportRace</td>
+                    <td class="status-permanente">PERMANENTE</td>
+                </tr>
+                <tr>
+                    <td>TALLERES</td>
+                    <td>STO</td>
+                    <td class="status-disponible">DISPONIBLE</td>
+                </tr>
+                <tr>
+                    <td>TALLERES</td>
+                    <td>Stroke</td>
+                    <td class="status-disponible">DISPONIBLE</td>
+                </tr>
+                <tr>
+                    <td>TALLERES</td>
+                    <td>Thug Auto Tuning</td>
+                    <td class="status-disponible">DISPONIBLE</td>
+                </tr>
+                <tr class="category-row">
+                    <td colspan="3">TATTO</td>
+                </tr>
+                <tr>
+                    <td>TATTO</td>
+                    <td>INK MASTER TATTOO (playa)</td>
+                    <td class="status-disponible">DISPONIBLE</td>
+                </tr>
+                <tr>
+                    <td>TATTO</td>
+                    <td>Tatuaje Central</td>
+                    <td class="status-disponible">DISPONIBLE</td>
+                </tr>
+                <tr>
+                    <td>TATTO</td>
+                    <td>Tatuaje Studio tattoo</td>
+                    <td class="status-vendida">VENDIDA</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
